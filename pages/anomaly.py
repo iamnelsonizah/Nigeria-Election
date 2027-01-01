@@ -77,7 +77,7 @@ def show():
             yaxis=dict(title="Frequency (%)"),
         )
         apply_dark(fig, f"Benford's Law — {year} Presidential Vote Totals", height=420)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
         # Chi-square style deviation
         obs_arr = np.array([obs.get(d, 0) for d in range(1, 10)])
@@ -128,12 +128,12 @@ def show():
                        annotation_text=f"Mean: {mean_t:.1f}%", annotation_font_color="#2ecc71")
         fig2.update_layout(xaxis=dict(tickangle=-45))
         apply_dark(fig2, "2023 State Turnout with Statistical Bounds", height=480)
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
         flagged = df_sv[df_sv["Flag"] != "✅ Normal"][["State", "Zone", "Turnout_%", "Z_Score", "Flag"]]
         if not flagged.empty:
             st.markdown("#### 🚩 Flagged States")
-            st.dataframe(flagged, use_container_width=True, hide_index=True)
+            st.dataframe(flagged, width="stretch", hide_index=True)
         else:
             st.success("No states fall outside 2 standard deviations.")
 
@@ -172,13 +172,13 @@ def show():
                            annotation_text="Extreme threshold")
             fig3.update_layout(xaxis=dict(tickangle=-45))
             apply_dark(fig3, f"Win Margin % by State — {year}", height=440)
-            st.plotly_chart(fig3, use_container_width=True)
+            st.plotly_chart(fig3, width="stretch")
 
             flagged_m = df_m[df_m["Margin_Flag"] != "✅ Normal"]
             if not flagged_m.empty:
                 st.markdown("#### 🚩 States with Extreme Win Margins")
                 st.dataframe(flagged_m[["State", "Zone", "Winner_Party", "Margin_Pct", "Margin_Flag"]],
-                             use_container_width=True, hide_index=True)
+                             width="stretch", hide_index=True)
 
     # ── Tab 4: Anomaly Report ─────────────────────────────────────────────────
     with tab4:

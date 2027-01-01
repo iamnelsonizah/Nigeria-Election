@@ -27,7 +27,7 @@ def show():
                 ("#e67e22" if row["Year"] == 2019 else "#e74c3c"))
         col.plotly_chart(
             gauge(row["Turnout_Pct"], str(int(row["Year"])), "%", 65, color),
-            use_container_width=True
+            width="stretch"
         )
 
     # ── Reg vs cast ───────────────────────────────────────────────────────────
@@ -55,7 +55,7 @@ def show():
     ))
     fig.update_layout(xaxis=dict(tickvals=[2011,2015,2019,2023]), yaxis_title="Count")
     apply_dark(fig, height=380)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     # ── Gap analysis ──────────────────────────────────────────────────────────
     st.markdown("---")
@@ -76,7 +76,7 @@ def show():
     ))
     fig2.update_layout(barmode="stack", xaxis=dict(tickvals=[2011,2015,2019,2023]), yaxis_title="Voters")
     apply_dark(fig2, height=360)
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width="stretch")
 
     # ── 2023 State-level accreditation ────────────────────────────────────────
     st.markdown("---")
@@ -118,7 +118,7 @@ def show():
         with col_g1:
             st.plotly_chart(
                 gauge(zone_turnout, f"{selected_zone} Turnout", "%", 65, ZONE_COLORS.get(selected_zone, "#60a5fa")),
-                use_container_width=True
+                width="stretch"
             )
         with col_g2:
             st.markdown(f"""
@@ -152,7 +152,7 @@ def show():
         height=chart_height,
     )
     apply_dark(fig3, f"State-level Turnout — {selected_zone if selected_zone != 'All Zones' else 'Nigeria'} (2023)", height=chart_height)
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, width="stretch")
 
     # ── Turnout insights ───────────────────────────────────────────────────────
     st.markdown("---")

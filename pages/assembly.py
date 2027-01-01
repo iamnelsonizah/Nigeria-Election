@@ -39,7 +39,7 @@ def show():
             values = list(seats.values())
             colors = [PARTY_COLORS.get(l, "#95a5a6") for l in labels]
             fig = pie_chart(labels, values, colors=colors, height=340)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
 
         with col_right:
             # Seat bar
@@ -59,7 +59,7 @@ def show():
                            annotation_text=f"Majority ({majority})",
                            annotation_font_color="#f39c12")
             apply_dark(fig2, f"Seat Distribution — {chamber_name}", height=340)
-            st.plotly_chart(fig2, use_container_width=True)
+            st.plotly_chart(fig2, width="stretch")
 
         st.markdown("---")
 
@@ -90,7 +90,7 @@ def show():
         legend=dict(orientation="h", y=-0.15),
     )
     apply_dark(fig3, height=400)
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, width="stretch")
 
     st.markdown("---")
     st.markdown("### 📈 House of Reps Seat Trends (2011–2023)")
@@ -116,7 +116,7 @@ def show():
         legend=dict(orientation="h", y=-0.15),
     )
     apply_dark(fig4, height=400)
-    st.plotly_chart(fig4, use_container_width=True)
+    st.plotly_chart(fig4, width="stretch")
 
     # ── Insight table ──────────────────────────────────────────────────────────
     st.markdown("---")

@@ -56,7 +56,7 @@ def show():
         legend=dict(orientation="h", y=-0.15),
     )
     apply_dark(fig, height=420)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.markdown("---")
 
@@ -76,7 +76,7 @@ def show():
         yaxis=dict(title="Votes"),
     )
     apply_dark(fig2, height=400)
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width="stretch")
 
     st.markdown("---")
 
@@ -98,7 +98,7 @@ def show():
             hovertemplate="<b>%{x}</b><br>Change: %{y:,.0f}<extra></extra>",
         ))
         apply_dark(fig3, "APC Vote Change per Cycle", height=300)
-        st.plotly_chart(fig3, use_container_width=True)
+        st.plotly_chart(fig3, width="stretch")
 
     with col2:
         st.markdown("#### PDP — People's Democratic Party")
@@ -114,7 +114,7 @@ def show():
             hovertemplate="<b>%{x}</b><br>Change: %{y:,.0f}<extra></extra>",
         ))
         apply_dark(fig4, "PDP Vote Change per Cycle", height=300)
-        st.plotly_chart(fig4, use_container_width=True)
+        st.plotly_chart(fig4, width="stretch")
 
     st.markdown("---")
 

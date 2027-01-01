@@ -54,7 +54,7 @@ def show():
             ))
     fig.update_layout(barmode="group", xaxis_title="Zone", yaxis_title="Votes")
     apply_dark(fig, f"Party Votes by Geopolitical Zone — {year}" + (f" ({selected_zone})" if selected_zone != "All Zones" else ""), height=420)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.markdown("---")
 
@@ -106,7 +106,7 @@ def show():
         height=480,
     )
     fig2.update_traces(marker=dict(line=dict(width=1, color="#0d1117")))
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width="stretch")
 
     st.markdown("---")
 
@@ -129,7 +129,7 @@ def show():
             ))
     fig3.update_layout(barmode="stack", yaxis_title="Votes")
     apply_dark(fig3, f"{zone_to_drill} — State Breakdown ({year})", height=360)
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, width="stretch")
 
     # ── Dynamic Interpretation & Regional Insights ───────────────────────────
     st.markdown("---")

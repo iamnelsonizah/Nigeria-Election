@@ -36,7 +36,7 @@ def show():
         values = list(res2023.values())
         colors = [PARTY_COLORS.get(l, "#95a5a6") for l in labels]
         fig = pie_chart(labels, values, colors=colors, height=340)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col_right:
         st.markdown("### 📉 Voter Turnout Decline (2011–2023)")
@@ -58,7 +58,7 @@ def show():
             yaxis=dict(range=[0, 65], title="Turnout %"),
         )
         apply_dark(fig2, height=340)
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
     st.markdown("---")
 
@@ -80,7 +80,7 @@ def show():
     ))
     fig3.update_layout(barmode="group", xaxis=dict(tickvals=[2011, 2015, 2019, 2023]))
     apply_dark(fig3, height=360)
-    st.plotly_chart(fig3, use_container_width=True)
+    st.plotly_chart(fig3, width="stretch")
 
     st.markdown("---")
 

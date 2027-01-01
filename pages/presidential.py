@@ -128,7 +128,7 @@ def show():
         values = list(display_results.values())
         colors = [PARTY_COLORS.get(l, "#95a5a6") for l in labels]
         fig = pie_chart(labels, values, colors=colors, height=360)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with col2:
         st.markdown(f"### Results Summary{title_suffix}")
@@ -141,7 +141,7 @@ def show():
                 "Status": "🏆 Winner" if party == winner_party else ""
             })
         df_table = pd.DataFrame(rows)
-        st.dataframe(df_table, use_container_width=True, hide_index=True, height=220)
+        st.dataframe(df_table, width="stretch", hide_index=True, height=220)
 
         # Interpretation card
         st.markdown(f"""
@@ -186,7 +186,7 @@ def show():
                 ))
         fig2.update_layout(barmode="stack", xaxis_title="Votes")
         apply_dark(fig2, chart_title, height=480)
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
 
         # Winner state distribution
         st.markdown(f"#### Party Wins by State (Filtered) — {year}")
@@ -210,7 +210,7 @@ def show():
             for p in parties_present:
                 if p in df_display.columns:
                     df_display[p] = df_display[p].apply(lambda x: f"{x:,}" if x > 0 else "-")
-            st.dataframe(df_display, use_container_width=True, hide_index=True)
+            st.dataframe(df_display, width="stretch", hide_index=True)
 
 
 def get_interpretation(year, zone, state, leader_party):

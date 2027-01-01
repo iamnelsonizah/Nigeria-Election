@@ -94,7 +94,7 @@ def show():
         yaxis=dict(tickfont=dict(size=10)),
     )
     apply_dark(fig, "2023 Governorship — Winning Votes per State (Filtered)", height=chart_height)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     st.markdown("---")
 
@@ -116,7 +116,7 @@ def show():
             height=480,
         )
         fig2.update_traces(marker=dict(line=dict(width=1, color="#0d1117")))
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, width="stretch")
         st.markdown("---")
 
     # ── Full table ────────────────────────────────────────────────────────────
@@ -124,7 +124,7 @@ def show():
     df_display = df_filtered[["State", "Zone", "Governor", "Party", "Votes"]].sort_values("State")
     df_display["Votes"] = df_display["Votes"].apply(lambda x: f"{x:,}")
 
-    st.dataframe(df_display, use_container_width=True, hide_index=True)
+    st.dataframe(df_display, width="stretch", hide_index=True)
 
 
     # ── Insights ───────────────────────────────────────────────────────────────
