@@ -37,6 +37,7 @@ nigeria_election_dashboard/
 │       └── lib/
 ├── data/
 │   ├── nigeria_election_data.py
+│   ├── README.md          (what each CSV holds)
 │   └── *.csv
 ├── requirements.txt
 └── package.json
