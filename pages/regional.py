@@ -142,11 +142,11 @@ def show():
     else:
         regional_notes = {
             "North West": "North West is historically the most vote-rich zone. Swept by APC in 2015 & 2019, it remains a critical prize. NNPP's rise in Kano in 2023 disrupted the typical APC-PDP binary.",
-            "North East": "North East has been a strong base for APC (e.g. Borno, Yobe), while PDP remains highly competitive in Adamawa, Taraba, and Gombe.",
+            "North East": "North East was a strong base for APC in 2015 and 2019. In 2023 PDP won the zone and every state in it except Borno.",
             "North Central": "Often called the Middle Belt, North Central is Nigeria's premier swing/battleground zone with high ethnoreligious diversity leading to split tickets and close contests.",
             "South West": "A highly sophisticated voter base that shifted towards APC historically, but saw a massive multi-party division in 2023, particularly in Lagos between APC and LP.",
             "South East": "Voted overwhelmingly for LP (Peter Obi) in 2023, registering some of the highest margins of victory in the country and shifting completely away from its traditional PDP alignment.",
-            "South South": "A historic stronghold for PDP, though LP made significant inroads in 2023, particularly in Edo and Delta."
+            "South South": "A historic stronghold for PDP, though LP won the most votes in the zone in 2023, led by Delta and Edo."
         }
         zone_desc = regional_notes.get(selected_zone, "")
 

@@ -45,11 +45,11 @@ STATE_RESULT_YEARS = (2023, 2019, 2015)
 
 REGIONAL_NOTES = {
     "North West": "Historically the most vote-rich zone. APC swept it in 2015 and 2019, while NNPP made a concentrated Kano entry in 2023.",
-    "North East": "APC strength is deepest in Borno and Yobe. PDP remains competitive in Adamawa and Taraba.",
+    "North East": "APC won the zone in 2015 and 2019. In 2023 PDP won it, along with every state except Borno.",
     "North Central": "A battleground zone where Benue, Plateau, and FCT often reveal cross-party urban and middle-belt shifts.",
     "South West": "APC's traditional base, with Lagos becoming a major 2023 split between APC and LP.",
     "South East": "LP swept the zone in 2023, marking a dramatic break from the older PDP pattern.",
-    "South South": "PDP's historical stronghold, with Rivers, Bayelsa, Akwa Ibom, and Delta remaining decisive states.",
+    "South South": "PDP's historical stronghold, where LP won the most votes in 2023.",
 }
 
 TREND_INSIGHTS = [
