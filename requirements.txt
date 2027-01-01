@@ -4,6 +4,8 @@ pandas>=2.0.0
 numpy>=1.24.0
 pydantic>=2.7.0
 
-# The Streamlit dashboard (app.py and pages/), live at nigeria-election.streamlit.app
+# The Streamlit dashboard (app.py and pages/), live at nigeria-election.streamlit.app.
+# The live app keeps old data in memory until it restarts. Reboot it from Streamlit,
+# or change this file, after editing data/.
 streamlit>=1.52.0
 plotly>=5.18.0
