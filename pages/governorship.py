@@ -94,6 +94,7 @@ def show():
     
     fig.update_layout(
         xaxis_title="Winning Candidate Votes",
+        xaxis_range=[0, df_sorted["Votes"].max() * 1.2],  # room for the longest label
         height=chart_height,
         yaxis=dict(tickfont=dict(size=10)),
     )

@@ -2,3 +2,8 @@
 # which only work when app.py loads them, so its links opened blank pages.
 [client]
 showSidebarNavigation = false
+
+# The pages are designed for a dark background, so text stays readable
+# for visitors whose computer is set to light mode.
+[theme]
+base = "dark"
