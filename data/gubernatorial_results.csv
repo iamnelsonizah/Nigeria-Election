@@ -1,37 +1,109 @@
-election_year,state,geopolitical_zone,winning_party,winning_candidate,winner_votes
-2023,Abia,South East,LP,Alex Otti,175467
-2023,Adamawa,North East,PDP,Ahmadu Fintiri,430861
-2023,Akwa Ibom,South South,PDP,Umo Eno,354348
-2021,Anambra,South East,APGA,Charles Soludo,112229
-2023,Bauchi,North East,PDP,Bala Mohammed,525280
-2023,Bayelsa,South South,PDP,Douye Diri,175196
-2023,Benue,North Central,APC,Hyacinth Alia,473933
-2023,Borno,North East,APC,Babagana Zulum,545542
-2023,Cross River,South South,APC,Bassey Otu,258619
-2023,Delta,South South,PDP,Sheriff Oborevwori,360234
-2023,Ebonyi,South East,APC,Francis Nwifuru,199131
-2024,Edo,South South,APC,Monday Okpebholo,291667
-2022,Ekiti,South West,APC,Biodun Oyebanji,187057
-2023,Enugu,South East,PDP,Peter Mbah,160895
-2023,Gombe,North East,APC,Muhammadu Yahaya,342821
-2023,Imo,South East,APC,Hope Uzodimma,540308
-2023,Jigawa,North West,APC,Umar Namadi,618449
-2023,Kaduna,North West,APC,Uba Sani,730002
-2023,Kano,North West,NNPP,Abba Kabir Yusuf,1019602
-2023,Katsina,North West,APC,Dikko Radda,859892
-2023,Kebbi,North West,APC,Nasir Idris,409225
-2023,Kogi,North Central,APC,Usman Ododo,446237
-2023,Kwara,North Central,APC,AbdulRahman AbdulRazaq,273424
-2023,Lagos,South West,APC,Babajide Sanwo-Olu,762134
-2023,Nasarawa,North Central,APC,Abdullahi Sule,347209
-2023,Niger,North Central,APC,Umar Bago,469896
-2023,Ogun,South West,APC,Dapo Abiodun,276298
-2024,Ondo,South West,APC,Lucky Aiyedatiwa,366781
-2022,Osun,South West,PDP,Ademola Adeleke,403371
-2023,Oyo,South West,PDP,Seyi Makinde,563756
-2023,Plateau,North Central,PDP,Caleb Mutfwang,525299
-2023,Rivers,South South,PDP,Siminalayi Fubara,302614
-2023,Sokoto,North West,APC,Ahmed Aliyu,453661
-2023,Taraba,North East,PDP,Agbu Kefas,257926
-2023,Yobe,North East,APC,Mai Mala Buni,317113
-2023,Zamfara,North West,PDP,Dauda Lawal,377726
+election_year,state,geopolitical_zone,winning_party,winning_candidate,winner_votes,cycle,note
+2015,Abia,South East,PDP,Okezie Ikpeazu,264713,2015,
+2015,Adamawa,North East,APC,Bindo Jibrilla,362329,2015,
+2015,Akwa Ibom,South South,PDP,Udom Emmanuel,996071,2015,
+2013,Anambra,South East,APGA,Willie Obiano,180178,2015,
+2015,Bauchi,North East,APC,Mohammed Abdullahi Abubakar,654934,2015,
+2015,Bayelsa,South South,PDP,Seriake Dickson,134998,2015,
+2015,Benue,North Central,APC,Samuel Ortom,422932,2015,
+2015,Borno,North East,APC,Kashim Shettima,649913,2015,
+2015,Cross River,South South,PDP,Ben Ayade,342016,2015,
+2015,Delta,South South,PDP,Ifeanyi Okowa,724680,2015,
+2015,Ebonyi,South East,PDP,Dave Umahi,289867,2015,
+2016,Edo,South South,APC,Godwin Obaseki,319483,2015,
+2014,Ekiti,South West,PDP,Ayo Fayose,203090,2015,
+2015,Enugu,South East,PDP,Ifeanyi Ugwuanyi,482277,2015,
+2015,Gombe,North East,PDP,Ibrahim Hassan Dankwambo,285369,2015,
+2015,Imo,South East,APC,Rochas Okorocha,416996,2015,
+2015,Jigawa,North West,APC,Mohammed Badaru Abubakar,648045,2015,
+2015,Kaduna,North West,APC,Nasir el-Rufai,1117635,2015,
+2015,Kano,North West,APC,Abdullahi Umar Ganduje,1546434,2015,
+2015,Katsina,North West,APC,Aminu Bello Masari,943085,2015,
+2015,Kebbi,North West,APC,Abubakar Atiku Bagudu,477376,2015,
+2015,Kogi,North Central,APC,Yahaya Bello,247752,2015,"Abubakar Audu (APC) led the first round but died before a winner was declared, and Bello replaced him for the supplementary vote"
+2015,Kwara,North Central,APC,Abdulfatah Ahmed,295832,2015,
+2015,Lagos,South West,APC,Akinwunmi Ambode,811994,2015,
+2015,Nasarawa,North Central,APC,Umaru Tanko Al-Makura,309746,2015,
+2015,Niger,North Central,APC,Abubakar Sani Bello,593702,2015,
+2015,Ogun,South West,APC,Ibikunle Amosun,306988,2015,
+2016,Ondo,South West,APC,Rotimi Akeredolu,244842,2015,
+2014,Osun,South West,APC,Rauf Aregbesola,394684,2015,
+2015,Oyo,South West,APC,Abiola Ajimobi,327310,2015,
+2015,Plateau,North Central,APC,Simon Lalong,564913,2015,
+2015,Rivers,South South,PDP,Nyesom Wike,1029102,2015,
+2015,Sokoto,North West,APC,Aminu Tambuwal,647609,2015,
+2015,Taraba,North East,PDP,Darius Ishaku,369318,2015,
+2015,Yobe,North East,APC,Ibrahim Gaidam,334847,2015,
+2015,Zamfara,North West,APC,Abdul'aziz Abubakar Yari,716964,2015,
+2019,Abia,South East,PDP,Okezie Ikpeazu,261127,2019,
+2019,Adamawa,North East,PDP,Ahmadu Fintiri,376552,2019,
+2019,Akwa Ibom,South South,PDP,Udom Emmanuel,519712,2019,
+2017,Anambra,South East,APGA,Willie Obiano,234071,2019,
+2019,Bauchi,North East,PDP,Bala Mohammed,515113,2019,
+2019,Bayelsa,South South,PDP,Douye Diri,143172,2019,INEC first declared David Lyon (APC) with 352552 votes. The Supreme Court voided that in February 2020
+2019,Benue,North Central,PDP,Samuel Ortom,434473,2019,
+2019,Borno,North East,APC,Babagana Umara Zulum,1175440,2019,
+2019,Cross River,South South,PDP,Ben Ayade,381484,2019,
+2019,Delta,South South,PDP,Ifeanyi Okowa,925274,2019,
+2019,Ebonyi,South East,PDP,Dave Umahi,393043,2019,
+2020,Edo,South South,PDP,Godwin Obaseki,307955,2019,
+2018,Ekiti,South West,APC,Kayode Fayemi,197459,2019,
+2019,Enugu,South East,PDP,Ifeanyi Ugwuanyi,449935,2019,
+2019,Gombe,North East,APC,Muhammad Inuwa Yahaya,364179,2019,
+2019,Imo,South East,APC,Hope Uzodinma,309753,2019,INEC first declared Emeka Ihedioha (PDP) with 273404 votes. In January 2020 the Supreme Court added 213295 votes to Uzodinma's 96458
+2019,Jigawa,North West,APC,Mohammed Badaru Abubakar,810933,2019,
+2019,Kaduna,North West,APC,Nasir el-Rufai,1045427,2019,
+2019,Kano,North West,APC,Abdullahi Umar Ganduje,1033695,2019,
+2019,Katsina,North West,APC,Aminu Bello Masari,1178864,2019,
+2019,Kebbi,North West,APC,Abubakar Atiku Bagudu,673717,2019,
+2019,Kogi,North Central,APC,Yahaya Bello,406222,2019,
+2019,Kwara,North Central,APC,AbdulRahman AbdulRazaq,331546,2019,
+2019,Lagos,South West,APC,Babajide Sanwo-Olu,739445,2019,
+2019,Nasarawa,North Central,APC,Abdullahi Sule,327229,2019,
+2019,Niger,North Central,APC,Abubakar Sani Bello,526412,2019,
+2019,Ogun,South West,APC,Dapo Abiodun,241670,2019,
+2020,Ondo,South West,APC,Rotimi Akeredolu,292830,2019,
+2018,Osun,South West,APC,Gboyega Oyetola,255505,2019,
+2019,Oyo,South West,PDP,Seyi Makinde,515621,2019,
+2019,Plateau,North Central,APC,Simon Lalong,595582,2019,
+2019,Rivers,South South,PDP,Nyesom Wike,886264,2019,
+2019,Sokoto,North West,PDP,Aminu Tambuwal,512002,2019,
+2019,Taraba,North East,PDP,Darius Ishaku,520433,2019,
+2019,Yobe,North East,APC,Mai Mala Buni,444013,2019,
+2019,Zamfara,North West,PDP,Bello Matawalle,189452,2019,Mukhtar Idris (APC) polled 534541 votes. The Supreme Court ruled all APC votes invalid in May 2019
+2023,Abia,South East,LP,Alex Otti,175467,2023,
+2023,Adamawa,North East,PDP,Ahmadu Fintiri,430861,2023,
+2023,Akwa Ibom,South South,PDP,Umo Eno,354348,2023,
+2021,Anambra,South East,APGA,Charles Soludo,112229,2023,
+2023,Bauchi,North East,PDP,Bala Mohammed,525280,2023,
+2023,Bayelsa,South South,PDP,Douye Diri,175196,2023,
+2023,Benue,North Central,APC,Hyacinth Alia,473933,2023,
+2023,Borno,North East,APC,Babagana Zulum,545542,2023,
+2023,Cross River,South South,APC,Bassey Otu,258619,2023,
+2023,Delta,South South,PDP,Sheriff Oborevwori,360234,2023,
+2023,Ebonyi,South East,APC,Francis Nwifuru,199131,2023,
+2024,Edo,South South,APC,Monday Okpebholo,291667,2023,
+2022,Ekiti,South West,APC,Biodun Oyebanji,187057,2023,
+2023,Enugu,South East,PDP,Peter Mbah,160895,2023,
+2023,Gombe,North East,APC,Muhammadu Yahaya,342821,2023,
+2023,Imo,South East,APC,Hope Uzodimma,540308,2023,
+2023,Jigawa,North West,APC,Umar Namadi,618449,2023,
+2023,Kaduna,North West,APC,Uba Sani,730002,2023,
+2023,Kano,North West,NNPP,Abba Kabir Yusuf,1019602,2023,
+2023,Katsina,North West,APC,Dikko Radda,859892,2023,
+2023,Kebbi,North West,APC,Nasir Idris,409225,2023,
+2023,Kogi,North Central,APC,Usman Ododo,446237,2023,
+2023,Kwara,North Central,APC,AbdulRahman AbdulRazaq,273424,2023,
+2023,Lagos,South West,APC,Babajide Sanwo-Olu,762134,2023,
+2023,Nasarawa,North Central,APC,Abdullahi Sule,347209,2023,
+2023,Niger,North Central,APC,Umar Bago,469896,2023,
+2023,Ogun,South West,APC,Dapo Abiodun,276298,2023,
+2024,Ondo,South West,APC,Lucky Aiyedatiwa,366781,2023,
+2022,Osun,South West,PDP,Ademola Adeleke,403371,2023,
+2023,Oyo,South West,PDP,Seyi Makinde,563756,2023,
+2023,Plateau,North Central,PDP,Caleb Mutfwang,525299,2023,
+2023,Rivers,South South,PDP,Siminalayi Fubara,302614,2023,
+2023,Sokoto,North West,APC,Ahmed Aliyu,453661,2023,
+2023,Taraba,North East,PDP,Agbu Kefas,257926,2023,
+2023,Yobe,North East,APC,Mai Mala Buni,317113,2023,
+2023,Zamfara,North West,PDP,Dauda Lawal,377726,2023,
