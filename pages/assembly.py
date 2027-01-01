@@ -12,6 +12,8 @@ from utils.charts import PARTY_COLORS, apply_dark, pie_chart
 def show():
     st.markdown("# 🏛️ National Assembly Composition")
     st.markdown("Senate (109 seats) and House of Representatives (360 seats) — 2011 to 2023.")
+    st.caption("Seats as first declared or sworn in after each election. Courts later moved a few of them, "
+               "and some members changed party.")
     st.markdown("---")
 
     year = st.selectbox("Election Year", [2023, 2019, 2015, 2011], index=0)
@@ -127,7 +129,7 @@ def show():
     | 🏆 APC Senate dominance | APC has held the largest Senate bloc since 2015 |
     | 📉 PDP decline | PDP fell from 71 Senate seats (2011) to 36 (2023) |
     | 🆕 LP breakthrough | LP went from 1 House seat (2019) to 35 seats (2023) |
-    | 🔄 2015 shift | The 2015 APC win represented the first peaceful transfer of power in Nigeria's history |
-    | 📊 NNPP entry | NNPP secured 2 Senate and 18 House seats in 2023, first major result |
-    | ⚖️ Opposition coalition | PDP + LP + NNPP in 2023 collectively outseated APC in some states |
+    | 🔄 2015 shift | APC took both chambers in 2015, the year a sitting president lost an election for the first time |
+    | 📊 NNPP entry | NNPP won 2 Senate and 19 House seats in 2023, its first major result |
+    | ⚖️ No House majority | APC won 176 House seats in 2023, five short of the 181 needed for a majority |
     """)

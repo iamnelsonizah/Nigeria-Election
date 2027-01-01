@@ -249,25 +249,35 @@ STATE_VOTER_DATA_2023 = {
 }
 
 # ─────────────────────────────────────────────
-# NATIONAL ASSEMBLY SEATS (2023, 2019, 2015)
+# NATIONAL ASSEMBLY SEATS (2011 to 2023)
 # Source: INEC / IPU Parline
 # ─────────────────────────────────────────────
+# Seats as first declared or sworn in, before later court rulings moved some of them.
+# Checked on 1 January 2027. The Senate has 109 seats and the House 360.
+#   2023  INEC after the April supplementary elections, as reported by Freedom House
+#         (House) and OrderPaper (Senate). A tribunal later moved one Senate seat from LP to PDP.
+#   2019  House: IPU Parline. Senate: ElectionGuide.
+#   2015  House: IPU Parline, citing INEC. Some papers give APC 225 and PDP 125, which
+#         does not fit the members who sat. Senate: INEC's tables as quoted in papers;
+#         IPU has PDP 48 and one seat vacant.
+#   2011  House: INEC's list. IPU has slightly lower numbers with eight seats vacant.
+#         Senate: IPU Parline.
 NATIONAL_ASSEMBLY = {
     2023: {
         "Senate": {"APC": 59, "PDP": 36, "LP": 8, "NNPP": 2, "Others": 4},
-        "House":  {"APC": 178, "PDP": 120, "LP": 35, "NNPP": 18, "Others": 9}
+        "House":  {"APC": 176, "PDP": 119, "LP": 35, "NNPP": 19, "Others": 11}
     },
     2019: {
-        "Senate": {"APC": 65, "PDP": 39, "Others": 5},
-        "House":  {"APC": 217, "PDP": 115, "Others": 28}
+        "Senate": {"APC": 64, "PDP": 44, "Others": 1},
+        "House":  {"APC": 210, "PDP": 132, "Others": 18}
     },
     2015: {
         "Senate": {"APC": 60, "PDP": 49, "Others": 0},
-        "House":  {"APC": 225, "PDP": 125, "Others": 10}
+        "House":  {"APC": 212, "PDP": 140, "Others": 8}
     },
     2011: {
         "Senate": {"PDP": 71, "ACN": 18, "CPC": 7, "ANPP": 7, "Others": 6},
-        "House":  {"PDP": 203, "ACN": 69, "CPC": 36, "ANPP": 25, "Others": 27}
+        "House":  {"PDP": 203, "ACN": 69, "CPC": 38, "ANPP": 28, "Others": 22}
     },
 }
 
