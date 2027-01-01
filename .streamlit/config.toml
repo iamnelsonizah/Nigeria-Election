@@ -1,0 +1,4 @@
+# app.py has its own menu. Streamlit's automatic one lists the files in pages/,
+# which only work when app.py loads them, so its links opened blank pages.
+[client]
+showSidebarNavigation = false
