@@ -20,8 +20,8 @@ def show():
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Election Cycles", "4", "2011 → 2023")
     c2.metric("Registered Voters (2023)", "93.5M", "+11.1M vs 2019")
-    c3.metric("Votes Cast (2023)", "25.3M", "-3.3M vs 2019")
-    c4.metric("Turnout (2023)", "27.1%", "-7.7pp vs 2019")
+    c3.metric("Votes Cast (2023)", "25.0M", "-3.6M vs 2019")
+    c4.metric("Turnout (2023)", "26.7%", "-8.0pp vs 2019")
     c5.metric("States Covered", "36 + FCT", "All geopolitical zones")
 
     st.markdown("")
@@ -90,7 +90,7 @@ def show():
         {"Year": 2011, "Winner": "Goodluck Jonathan", "Party": "PDP", "Votes": "22.5M", "Turnout": "53.7%"},
         {"Year": 2015, "Winner": "Muhammadu Buhari",  "Party": "APC", "Votes": "15.4M", "Turnout": "43.7%"},
         {"Year": 2019, "Winner": "Muhammadu Buhari",  "Party": "APC", "Votes": "15.2M", "Turnout": "34.8%"},
-        {"Year": 2023, "Winner": "Bola Tinubu",       "Party": "APC", "Votes": "8.8M",  "Turnout": "27.1%"},
+        {"Year": 2023, "Winner": "Bola Tinubu",       "Party": "APC", "Votes": "8.8M",  "Turnout": "26.7%"},
     ]
 
     cols = st.columns(4)

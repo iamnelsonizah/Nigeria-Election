@@ -24,7 +24,7 @@ def show():
 
     rows = []
     for y in years:
-        total = PRESIDENTIAL_DATA[y]["total_votes"]
+        total = PRESIDENTIAL_DATA[y]["valid_votes"]
         res = PRESIDENTIAL_DATA[y]["results"]
         for p in all_parties:
             v = res.get(p, 0)
@@ -123,8 +123,8 @@ def show():
     insights = [
         ("🟢 APC Dominance", "APC won 3 consecutive presidential elections (2015, 2019, 2023), though with sharply declining vote counts — from 15.4M (2015) to just 8.8M (2023)."),
         ("🔴 PDP Erosion", "PDP fell from 22.5M votes in 2011 to 7.0M in 2023 — a 69% decline over 12 years, reflecting structural party weakening."),
-        ("🟡 LP Emergence", "Labour Party surged from obscurity to 6.1M votes (24.2% share) in 2023, signalling a major third-party breakthrough."),
-        ("📉 Turnout Crisis", "Turnout dropped from 53.7% in 2011 to 27.1% in 2023 — the lowest since the return to democracy in 1999, raising serious concerns about voter disenchantment."),
+        ("🟡 LP Emergence", "Labour Party surged from obscurity to 6.1M votes (25.4% share) in 2023, signalling a major third-party breakthrough."),
+        ("📉 Turnout Crisis", "Turnout dropped from 53.7% in 2011 to 26.7% in 2023 — the lowest since the return to democracy in 1999, raising serious concerns about voter disenchantment."),
         ("🔵 NNPP Kano Factor", "NNPP's 1.5M votes in 2023 were largely concentrated in Kano State, illustrating how regional strongholds can skew national totals."),
     ]
     for title, body in insights:

@@ -13,7 +13,7 @@ from utils.charts import ZONE_COLORS, apply_dark, gauge
 
 def show():
     st.markdown("# 👥 Voter Turnout Analysis")
-    st.markdown("Registered voters, accreditation rates, and participation trends.")
+    st.markdown("Registered voters, votes cast, and participation trends.")
     st.markdown("---")
 
     # ── National trend ────────────────────────────────────────────────────────
@@ -78,9 +78,10 @@ def show():
     apply_dark(fig2, height=360)
     st.plotly_chart(fig2, width="stretch")
 
-    # ── 2023 State-level accreditation ────────────────────────────────────────
+    # ── 2023 State-level turnout ────────────────────────────────────────
     st.markdown("---")
-    st.markdown("### 🗺️ 2023 State-Level Accreditation & Turnout")
+    st.markdown("### 🗺️ 2023 State-Level Turnout")
+    st.caption("State turnout is valid votes as a share of registered voters, so rejected votes are left out. On that basis the national figure is 25.7%.")
 
     # Geopolitical Zone filter for turnout
     zones = ["All Zones"] + sorted(list(set(STATES_ZONES.values())))
@@ -89,13 +90,13 @@ def show():
     rows = []
     for state, d in STATE_VOTER_DATA_2023.items():
         reg = d["registered"]
-        acc = d["accredited"]
+        acc = d["valid_votes"]
         rate = round(acc / reg * 100, 1) if reg > 0 else 0
         rows.append({
             "State": state,
             "Zone": STATES_ZONES.get(state, "Unknown"),
             "Registered": reg,
-            "Accredited": acc,
+            "Valid_Votes": acc,
             "Turnout_%": rate,
         })
     df_sv = pd.DataFrame(rows)
@@ -108,10 +109,10 @@ def show():
     # Colour by zone
     zone_color_list = [ZONE_COLORS.get(z, "#555") for z in df_sv["Zone"]]
 
-    # Show a comparison KPI card or Gauge comparing selected zone vs National (27.06%)
+    # Show a comparison KPI card or Gauge comparing selected zone vs National (25.7%)
     if selected_zone != "All Zones":
         zone_reg = df_sv["Registered"].sum()
-        zone_acc = df_sv["Accredited"].sum()
+        zone_acc = df_sv["Valid_Votes"].sum()
         zone_turnout = round(zone_acc / zone_reg * 100, 2) if zone_reg > 0 else 0
         
         col_g1, col_g2 = st.columns([1, 2])
@@ -126,8 +127,8 @@ def show():
                 <div style='color:#8899aa; font-size:0.8rem; margin-bottom:8px'>ZONE ANALYSIS SUMMARY</div>
                 <div style='color:#e8f4fd; font-size:1rem; line-height:1.8'>
                     📍 Zone: <b>{selected_zone}</b><br>
-                    📊 Average Turnout: <b>{zone_turnout}%</b> (National Average: <b>27.1%</b>)<br>
-                    👥 Total Registered: <b>{zone_reg:,.0f}</b> | Accredited: <b>{zone_acc:,.0f}</b>
+                    📊 Average Turnout: <b>{zone_turnout}%</b> (National: <b>25.7%</b>)<br>
+                    👥 Total Registered: <b>{zone_reg:,.0f}</b> | Valid votes: <b>{zone_acc:,.0f}</b>
                 </div>
             </div>
             """, unsafe_allow_html=True)
@@ -147,7 +148,7 @@ def show():
     chart_height = max(300, len(df_sv) * 24)
     
     fig3.update_layout(
-        xaxis_title="Accreditation Rate (%)",
+        xaxis_title="Valid votes / registered voters (%)",
         yaxis=dict(tickfont=dict(size=10)),
         height=chart_height,
     )
@@ -161,15 +162,15 @@ def show():
     # Dynamic context based on selected zone
     zone_interpretation = ""
     if selected_zone == "All Zones":
-        zone_interpretation = "National turnout has consistently declined since 2011, hitting an all-time low of 27.1% in 2023. This points to a severe crisis of participation, potentially due to administrative delays, historical voter apathy, security concerns, or a lack of trust in the electoral process."
+        zone_interpretation = "National turnout has consistently declined since 2011, hitting an all-time low of 26.7% in 2023. This points to a severe crisis of participation, potentially due to administrative delays, historical voter apathy, security concerns, or a lack of trust in the electoral process."
     else:
         zone_notes = {
-            "North West": "North West states like Jigawa and Katsina maintained relatively strong turnouts compared to the south, though overall numbers are still down from historical highs.",
-            "North East": "In security-challenged states like Borno and Yobe, the voter turnout was depressed in certain pockets, but remained higher than the national average due to intense mobilization.",
-            "North Central": "The Middle Belt shows highly variable turnout. FCT recorded low participation (approx 20%), similar to other major urban centers.",
-            "South West": "Lagos recorded a record low turnout of 17.6% despite high registration growth. This reflects typical urban voter apathy, coupled with reported delays and intimidation.",
-            "South East": "Despite intense local enthusiasm for Peter Obi, overall accredited turnout remained low, partly due to security tensions and delays in opening polling units.",
-            "South South": "Rivers and Delta saw historic lows in official turnout rates, indicating high tension and localized voter suppression."
+            "North West": "Jigawa (39.1%) had the highest turnout in the country, and Kaduna and Katsina were also above 30%.",
+            "North East": "Adamawa, Gombe and Bauchi were all above 30%, while Borno (18.5%), the state most affected by insecurity, was among the lowest in the country.",
+            "North Central": "The Middle Belt shows highly variable turnout, from 23.6% in Kogi to 39.0% in Plateau. FCT recorded 29.3%.",
+            "South West": "Lagos recorded 18.0%, less than half of the rate in Osun (37.5%). Delays and intimidation were reported in parts of Lagos.",
+            "South East": "Despite intense local enthusiasm for Peter Obi, overall turnout remained low, partly due to security tensions and delays in opening polling units.",
+            "South South": "Rivers (14.8%) and Bayelsa (15.6%) had the lowest turnout in the country. Violence and disrupted voting were reported in parts of Rivers."
         }
         zone_interpretation = zone_notes.get(selected_zone, "")
         
@@ -184,11 +185,11 @@ def show():
     st.markdown("""
     | Observation | Detail |
     |---|---|
-    | 📉 Persistent decline | Turnout fell from 53.7% (2011) to 27.1% (2023) — a 26.6pp drop |
-    | 📍 Highest 2023 turnout | North West states — Borno (31%), Jigawa (30%), Katsina (31%) |
-    | 📍 Lowest 2023 turnout | Lagos (17.6%), Rivers (20.3%) — mega-cities with high voter apathy |
+    | 📉 Persistent decline | Turnout fell from 53.7% (2011) to 26.7% (2023) — a 27.0pp drop |
+    | 📍 Highest 2023 turnout | Jigawa (39.1%), Plateau (39.0%), Osun (37.5%) |
+    | 📍 Lowest 2023 turnout | Rivers (14.8%), Bayelsa (15.6%), Abia (17.4%) |
     | 🔬 BVAS impact | INEC's BVAS system reduced result manipulation but didn't raise participation |
     | 🧑‍🤝‍🧑 Youth registration | 9.5M new voters registered for 2023 but many didn't turn out |
-    | ⚠️ Disenfranchisement | Insecurity in North East suppressed participation in Borno, Yobe, Adamawa |
+    | ⚠️ Disenfranchisement | Borno, the state most affected by insecurity, had 18.5% turnout |
     """)
 

@@ -403,7 +403,7 @@ function PresidentialView({
           { label: "Winner", value: String(summary.Winner), delta: String(summary.Winner_Party) },
           { label: "Registered", value: Number(summary.Registered), delta: `${payload.year} register` },
           { label: "Votes cast", value: Number(summary.Total_Votes), delta: "National total" },
-          { label: "Turnout", value: Number(summary.Turnout), suffix: "%", delta: "Accredited turnout" },
+          { label: "Turnout", value: Number(summary.Turnout), suffix: "%", delta: "Votes cast / registered" },
           { label: "State rows", value: payload.stateResults.length, delta: "Filtered coverage" },
         ]}
       />
@@ -546,7 +546,7 @@ function TurnoutView({ payload }: { payload: TurnoutPayload }) {
         metrics={[
           { label: "Highest state", value: String(payload.stats.Highest_State), delta: pct(payload.stats.Highest_Turnout as number) },
           { label: "Lowest state", value: String(payload.stats.Lowest_State), delta: pct(payload.stats.Lowest_Turnout as number) },
-          { label: "State mean", value: Number(payload.stats.Mean_State_Turnout), suffix: "%", delta: "2023 accreditation" },
+          { label: "State mean", value: Number(payload.stats.Mean_State_Turnout), suffix: "%", delta: "2023, valid votes" },
           { label: "Drop", value: Number(payload.stats.National_Drop_Points), suffix: "%", delta: "2011 to 2023" },
           { label: "States", value: sortedState.length, delta: "Includes FCT" },
         ]}
@@ -558,7 +558,7 @@ function TurnoutView({ payload }: { payload: TurnoutPayload }) {
         <Panel title="Zone turnout" kicker="2023 average" span={5}>
           <HorizontalBars data={payload.zoneTurnout} labelKey="Zone" valueKey="Turnout_Pct" maxItems={6} valueFormat="percent" />
         </Panel>
-        <Panel title="State accreditation rates" kicker="2023" span={12}>
+        <Panel title="State turnout (valid votes / registered)" kicker="2023" span={12}>
           <HorizontalBars data={sortedState} labelKey="State" valueKey="Turnout_Pct" maxItems={18} valueFormat="percent" />
         </Panel>
       </section>
@@ -837,12 +837,12 @@ function TribunalView({ payload }: { payload: TribunalPayload }) {
 
 function SimulatorView({ partyColors }: { partyColors: ColorMap }) {
   const [zoneTurnout, setZoneTurnout] = useState<Record<string, number>>({
-    "North Central": 27.1,
-    "North East": 27.1,
-    "North West": 27.1,
-    "South East": 27.1,
-    "South South": 27.1,
-    "South West": 27.1,
+    "North Central": 25.7,
+    "North East": 25.7,
+    "North West": 25.7,
+    "South East": 25.7,
+    "South South": 25.7,
+    "South West": 25.7,
   });
 
   const [partySwing, setPartySwing] = useState<Record<string, number>>({
@@ -944,12 +944,12 @@ function SimulatorView({ partyColors }: { partyColors: ColorMap }) {
             style={{ marginTop: 15, padding: "10px", width: "100%" }}
             onClick={() => {
               setZoneTurnout({
-                "North Central": 27.1,
-                "North East": 27.1,
-                "North West": 27.1,
-                "South East": 27.1,
-                "South South": 27.1,
-                "South West": 27.1,
+                "North Central": 25.7,
+                "North East": 25.7,
+                "North West": 25.7,
+                "South East": 25.7,
+                "South South": 25.7,
+                "South West": 25.7,
               });
               setPartySwing({ APC: 0, PDP: 0, LP: 0, NNPP: 0 });
             }}

@@ -67,7 +67,7 @@ TREND_INSIGHTS = [
     },
     {
         "title": "Turnout crisis",
-        "detail": "National turnout fell from 53.7% in 2011 to 27.1% in 2023.",
+        "detail": "National turnout fell from 53.7% in 2011 to 26.7% in 2023.",
     },
 ]
 
@@ -77,9 +77,9 @@ KNOWN_ANOMALIES = {
         ("Ekiti arithmetic concerns", "Critical", "Petitioners alleged vote total inconsistencies in Ekiti during post-election litigation."),
         ("Rivers violence reports", "High", "Observer and media reports described ballot disruption and violence in parts of Rivers State."),
         ("Delayed result upload", "High", "Real-time electronic result upload fell short of public expectations and observer recommendations."),
-        ("Lagos voter suppression reports", "High", "Voter intimidation reports in parts of Lagos coincided with very low accreditation rates."),
+        ("Lagos voter suppression reports", "High", "Voter intimidation reports in parts of Lagos coincided with low turnout."),
         ("NNPP Kano concentration", "Medium", "NNPP's national vote was heavily concentrated in Kano, revealing a regional stronghold pattern."),
-        ("Borno APC dominance", "Medium", "APC's Borno margin was unusually high, though security and campaign conditions are relevant context."),
+        ("Borno turnout", "Medium", "Borno's turnout was among the lowest in the country, in a state where insecurity limited campaigning and voting."),
     ],
     2019: [
         ("Kano over-voting allegations", "Critical", "Reports alleged card-reader bypassing and voter collusion in several Kano LGAs."),
@@ -169,14 +169,14 @@ def _state_turnout_df() -> pd.DataFrame:
     rows = []
     for state, data in STATE_VOTER_DATA_2023.items():
         registered = data["registered"]
-        accredited = data["accredited"]
+        valid = data["valid_votes"]
         rows.append(
             {
                 "State": state,
                 "Zone": STATES_ZONES.get(state, "Unknown"),
                 "Registered": registered,
-                "Accredited": accredited,
-                "Turnout_Pct": round(accredited / registered * 100, 1) if registered else 0,
+                "Valid_Votes": valid,
+                "Turnout_Pct": round(valid / registered * 100, 1) if registered else 0,
             }
         )
     return pd.DataFrame(rows)
@@ -234,10 +234,10 @@ def overview_payload() -> dict[str, Any]:
                 {"label": "Election cycles", "value": len(PRESIDENTIAL_DATA), "delta": "2011-2023"},
                 {"label": "Registered voters", "value": latest["registered_voters"], "delta": "+11.1M vs 2019"},
                 {"label": "Votes cast", "value": latest["total_votes"], "delta": f"{latest['total_votes'] - previous['total_votes']:,} vs 2019"},
-                {"label": "Turnout", "value": latest["turnout_pct"], "delta": "-7.7pp vs 2019", "suffix": "%"},
+                {"label": "Turnout", "value": latest["turnout_pct"], "delta": "-8.0pp vs 2019", "suffix": "%"},
                 {"label": "States covered", "value": 37, "delta": "36 states + FCT"},
             ],
-            "voteShare2023": _party_results(latest["results"], latest["total_votes"]),
+            "voteShare2023": _party_results(latest["results"], latest["valid_votes"]),
             "turnoutTrend": _records(turnout_df),
             "timeline": timeline,
             "zoneSummary": _records(get_zone_summary(2023)),
@@ -256,7 +256,7 @@ def overview_payload() -> dict[str, Any]:
 def presidential_payload(year: int, zones: Iterable[str] | None = None, parties: Iterable[str] | None = None) -> dict[str, Any]:
     _validate_year(year, PRESIDENTIAL_DATA.keys(), "year")
     data = PRESIDENTIAL_DATA[year]
-    national_results = _party_results(data["results"], data["total_votes"], parties)
+    national_results = _party_results(data["results"], data["valid_votes"], parties)
     payload: dict[str, Any] = {
         "year": year,
         "summary": {
@@ -304,7 +304,7 @@ def trends_payload(parties: Iterable[str] | None = None) -> dict[str, Any]:
                     "Year": year,
                     "Party": party,
                     "Votes": votes,
-                    "Pct": round(votes / data["total_votes"] * 100, 2) if data["total_votes"] else 0,
+                    "Pct": round(votes / data["valid_votes"] * 100, 2) if data["valid_votes"] else 0,
                     "Color": PARTY_COLORS.get(party, "#8a9387"),
                 }
             )
@@ -361,10 +361,10 @@ def regional_payload(year: int, zones: Iterable[str] | None = None) -> dict[str,
 def turnout_payload() -> dict[str, Any]:
     national = get_turnout_df()
     state = _state_turnout_df()
-    state["Non_Voters"] = state["Registered"] - state["Accredited"]
+    state["Non_Voters"] = state["Registered"] - state["Valid_Votes"]
     zone = (
         state.groupby("Zone", as_index=False)
-        .agg({"Registered": "sum", "Accredited": "sum", "Turnout_Pct": "mean"})
+        .agg({"Registered": "sum", "Valid_Votes": "sum", "Turnout_Pct": "mean"})
         .sort_values("Turnout_Pct", ascending=False)
     )
     zone["Turnout_Pct"] = zone["Turnout_Pct"].round(1)

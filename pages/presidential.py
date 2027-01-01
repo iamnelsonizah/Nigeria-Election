@@ -66,22 +66,22 @@ def show():
             title_suffix = f" — {selected_zone} Zone"
             
         # Sum up votes for parties
-        parties_present = [p for p in ["APC", "PDP", "LP", "NNPP"] if p in df_filtered.columns]
+        parties_present = [p for p in ["APC", "PDP", "LP", "NNPP", "Others"] if p in df_filtered.columns]
         for p in parties_present:
             display_results[p] = int(df_filtered[p].sum())
         
         total_votes = sum(display_results.values())
         if total_votes > 0:
             # Determine local winner
-            winner_party = max(display_results, key=display_results.get)
+            winner_party = max((p for p in display_results if p != "Others"), key=display_results.get)
             winner_name = f"{winner_party} Leader"  # local winner representation
         
         # Handle Turnout and Registration
         if selected_state != "All States" and year == 2023:
             state_info = STATE_VOTER_DATA_2023.get(selected_state, {})
             registered_voters = state_info.get("registered", 0)
-            accredited = state_info.get("accredited", 0)
-            turnout_pct = round(accredited / registered_voters * 100, 2) if registered_voters > 0 else 0
+            valid = state_info.get("valid_votes", 0)
+            turnout_pct = round(valid / registered_voters * 100, 2) if registered_voters > 0 else 0
         elif selected_zone != "All Zones" and year == 2023:
             # Sum for zone
             reg_sum = 0
@@ -89,7 +89,7 @@ def show():
             for s in df_filtered["State"]:
                 s_info = STATE_VOTER_DATA_2023.get(s, {})
                 reg_sum += s_info.get("registered", 0)
-                acc_sum += s_info.get("accredited", 0)
+                acc_sum += s_info.get("valid_votes", 0)
             registered_voters = reg_sum
             turnout_pct = round(acc_sum / reg_sum * 100, 2) if reg_sum > 0 else 0
         else:
@@ -99,7 +99,7 @@ def show():
     else:
         # National
         display_results = national_data["results"]
-        total_votes = national_data["total_votes"]
+        total_votes = national_data["valid_votes"]
         title_suffix = " — National"
 
     # ── KPIs ──────────────────────────────────────────────────────────────────
@@ -113,7 +113,10 @@ def show():
         c3.metric("Registered Voters", "N/A", help="State/Zone voter metrics only fully mapped for 2023")
         
     if turnout_pct:
-        c4.metric("Voter Turnout", f"{turnout_pct}%")
+        if "National" in title_suffix:
+            c4.metric("Voter Turnout", f"{turnout_pct}%")
+        else:
+            c4.metric("Turnout (valid votes)", f"{turnout_pct}%", help="Valid votes as a share of registered voters. Rejected votes are not included.")
     else:
         c4.metric("Voter Turnout", "N/A", help="State/Zone turnout metrics only fully mapped for 2023")
 
@@ -144,12 +147,13 @@ def show():
         st.dataframe(df_table, width="stretch", hide_index=True, height=220)
 
         # Interpretation card
+        leader_share = f"{display_results.get(winner_party, 0) / total_votes * 100:.1f}%" if total_votes > 0 else "0%"
         st.markdown(f"""
         <div style='background:#111827; border:1px solid #1e2a3a; border-radius:10px; padding:16px; margin-top:12px;'>
             <div style='color:#8899aa; font-size:0.8rem; margin-bottom:8px'>DATA INTERPRETATION & CONTEXT</div>
             <div style='color:#e8f4fd; font-size:0.95rem; line-height:1.6'>
-                📊 In this selection, a total of <b>{total_votes:,}</b> votes were recorded.<br>
-                🏆 <b>{winner_party}</b> took the lead with <b>{df_table.iloc[0]['Vote Share'] if len(df_table) > 0 else '0%'}</b> of the votes.<br>
+                📊 In this selection, a total of <b>{total_votes:,}</b> valid votes were recorded.<br>
+                🏆 <b>{winner_party}</b> took the lead with <b>{leader_share}</b> of the votes.<br>
                 💡 <i>Interpretation:</i> {get_interpretation(year, selected_zone, selected_state, winner_party)}
             </div>
         </div>
@@ -171,9 +175,9 @@ def show():
         df_sorted = df_geo.sort_values("Total_Votes", ascending=True)
         if len(df_sorted) > 15:
             df_sorted = df_sorted.tail(15)
-            chart_title = f"Top 15 States by Votes Cast (Filtered) — {year}"
+            chart_title = f"Top 15 States by Valid Votes (Filtered) — {year}"
         else:
-            chart_title = f"States by Votes Cast (Filtered) — {year}"
+            chart_title = f"States by Valid Votes (Filtered) — {year}"
             
         fig2 = go.Figure()
         for p in parties_present:

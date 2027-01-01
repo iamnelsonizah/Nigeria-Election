@@ -31,213 +31,221 @@ STATES = list(STATES_ZONES.keys())
 
 # ─────────────────────────────────────────────
 # PRESIDENTIAL ELECTION DATA (2011–2023)
-# Source: INEC official results
+# Source: INEC official results. total_votes is every vote cast, including
+# rejected ones. valid_votes leaves those out, and vote shares are based on it.
 # ─────────────────────────────────────────────
 
 PRESIDENTIAL_DATA = {
     2011: {
         "winner": "Goodluck Jonathan", "winner_party": "PDP",
-        "registered_voters": 73_528_040, "total_votes": 39_469_484,
+        "registered_voters": 73_528_040, "total_votes": 39_469_484, "valid_votes": 38_209_978,
         "turnout_pct": 53.68,
         "results": {
             "PDP": 22_495_187, "CPC": 12_214_853, "ACN": 2_079_151,
-            "ANPP": 917_012, "Others": 1_763_281
+            "ANPP": 917_012, "Others": 503_775
         }
     },
     2015: {
         "winner": "Muhammadu Buhari", "winner_party": "APC",
-        "registered_voters": 67_422_005, "total_votes": 29_432_083,
+        "registered_voters": 67_422_005, "total_votes": 29_432_083, "valid_votes": 28_587_564,
         "turnout_pct": 43.65,
         "results": {
-            "APC": 15_424_921, "PDP": 12_853_162, "Others": 1_153_000
+            "APC": 15_424_921, "PDP": 12_853_162, "Others": 309_481
         }
     },
     2019: {
         "winner": "Muhammadu Buhari", "winner_party": "APC",
-        "registered_voters": 82_344_107, "total_votes": 28_614_190,
+        "registered_voters": 82_344_107, "total_votes": 28_614_190, "valid_votes": 27_324_583,
         "turnout_pct": 34.75,
         "results": {
-            "APC": 15_191_847, "PDP": 11_255_978, "Others": 2_166_365
+            "APC": 15_191_847, "PDP": 11_262_978, "Others": 869_758
         }
     },
     2023: {
         "winner": "Bola Tinubu", "winner_party": "APC",
-        "registered_voters": 93_469_008, "total_votes": 25_286_616,
-        "turnout_pct": 27.06,
+        "registered_voters": 93_469_008, "total_votes": 24_965_218, "valid_votes": 24_025_940,
+        "turnout_pct": 26.71,
         "results": {
             "APC": 8_794_726, "PDP": 6_984_520, "LP": 6_101_533,
-            "NNPP": 1_496_687, "Others": 909_150
+            "NNPP": 1_496_687, "Others": 648_474
         }
     }
 }
 
 # ─────────────────────────────────────────────
 # STATE-LEVEL PRESIDENTIAL RESULTS (2015–2023)
-# Source: INEC Results Portal, Tekedia, ResearchGate
+# Source: results declared by INEC, as tabulated by Wikipedia (from INEC's
+# summary of results), ThisDay and Legit.ng. "Others" is every other party.
+# 2015 and 2019: the states add up exactly to INEC's national totals.
+# 2023: PDP, LP and NNPP add up exactly. The published APC figures add up to
+# 10,929 more than INEC's national total (0.12%) and "Others" to 4,858 more, so
+# national figures always come from PRESIDENTIAL_DATA, never from this sum.
 # ─────────────────────────────────────────────
 
 STATE_PRESIDENTIAL_2023 = {
-    "Abia":       {"APC": 20_000,  "PDP": 39_214,  "LP": 358_890, "NNPP": 2_000},
-    "Adamawa":    {"APC": 347_685, "PDP": 383_358,  "LP": 24_000,  "NNPP": 3_000},
-    "Akwa Ibom":  {"APC": 80_000,  "PDP": 291_470,  "LP": 110_000, "NNPP": 5_000},
-    "Anambra":    {"APC": 18_000,  "PDP": 22_000,   "LP": 495_891, "NNPP": 3_500},
-    "Bauchi":     {"APC": 370_000, "PDP": 286_861,  "LP": 8_000,   "NNPP": 15_000},
-    "Bayelsa":    {"APC": 50_000,  "PDP": 110_000,  "LP": 58_000,  "NNPP": 2_000},
-    "Benue":      {"APC": 207_000, "PDP": 166_000,  "LP": 137_000, "NNPP": 12_000},
-    "Borno":      {"APC": 658_080, "PDP": 84_000,   "LP": 4_000,   "NNPP": 3_000},
-    "Cross River":{"APC": 87_000,  "PDP": 84_000,   "LP": 109_000, "NNPP": 5_000},
-    "Delta":      {"APC": 80_000,  "PDP": 268_000,  "LP": 290_000, "NNPP": 8_000},
-    "Ebonyi":     {"APC": 115_000, "PDP": 40_000,   "LP": 250_000, "NNPP": 2_000},
-    "Edo":        {"APC": 210_000, "PDP": 119_000,  "LP": 331_000, "NNPP": 7_000},
-    "Ekiti":      {"APC": 201_494, "PDP": 89_554,   "LP": 11_397,  "NNPP": 264},
-    "Enugu":      {"APC": 15_000,  "PDP": 47_000,   "LP": 486_800, "NNPP": 2_500},
-    "FCT":        {"APC": 90_902,  "PDP": 74_000,   "LP": 200_000, "NNPP": 10_000},
-    "Gombe":      {"APC": 311_000, "PDP": 157_000,  "LP": 9_000,   "NNPP": 7_000},
-    "Imo":        {"APC": 128_000, "PDP": 38_000,   "LP": 390_000, "NNPP": 3_000},
-    "Jigawa":     {"APC": 634_196, "PDP": 117_000,  "LP": 5_000,   "NNPP": 30_000},
-    "Kaduna":     {"APC": 584_000, "PDP": 398_000,  "LP": 44_000,  "NNPP": 40_000},
-    "Kano":       {"APC": 401_000, "PDP": 277_000,  "LP": 35_000,  "NNPP": 994_627},
-    "Katsina":    {"APC": 576_000, "PDP": 475_000,  "LP": 11_000,  "NNPP": 30_000},
-    "Kebbi":      {"APC": 450_000, "PDP": 185_000,  "LP": 5_000,   "NNPP": 8_000},
-    "Kogi":       {"APC": 267_000, "PDP": 90_000,   "LP": 52_000,  "NNPP": 12_000},
-    "Kwara":      {"APC": 263_572, "PDP": 136_909,  "LP": 31_116,  "NNPP": 3_141},
-    "Lagos":      {"APC": 572_606, "PDP": 75_750,   "LP": 582_454, "NNPP": 14_000},
-    "Nasarawa":   {"APC": 228_000, "PDP": 131_000,  "LP": 103_000, "NNPP": 16_000},
-    "Niger":      {"APC": 507_000, "PDP": 192_000,  "LP": 19_000,  "NNPP": 21_000},
-    "Ogun":       {"APC": 315_000, "PDP": 95_000,   "LP": 139_000, "NNPP": 9_000},
-    "Ondo":       {"APC": 299_889, "PDP": 251_368,  "LP": 58_000,  "NNPP": 3_000},
-    "Osun":       {"APC": 343_945, "PDP": 354_366,  "LP": 23_283,  "NNPP": 713},
-    "Oyo":        {"APC": 328_000, "PDP": 281_000,  "LP": 130_000, "NNPP": 15_000},
-    "Plateau":    {"APC": 227_000, "PDP": 158_000,  "LP": 265_000, "NNPP": 18_000},
-    "Rivers":     {"APC": 230_000, "PDP": 240_000,  "LP": 175_000, "NNPP": 7_000},
-    "Sokoto":     {"APC": 386_000, "PDP": 378_000,  "LP": 7_000,   "NNPP": 10_000},
-    "Taraba":     {"APC": 224_000, "PDP": 224_000,  "LP": 46_000,  "NNPP": 6_000},
-    "Yobe":       {"APC": 408_000, "PDP": 61_000,   "LP": 3_000,   "NNPP": 5_000},
-    "Zamfara":    {"APC": 340_000, "PDP": 277_000,  "LP": 5_000,   "NNPP": 10_000},
+    "Abia": {"APC": 8_914, "PDP": 22_676, "LP": 327_095, "NNPP": 1_239, "Others": 10_113},
+    "Adamawa": {"APC": 182_881, "PDP": 417_611, "LP": 105_648, "NNPP": 8_006, "Others": 16_994},
+    "Akwa Ibom": {"APC": 160_620, "PDP": 214_012, "LP": 132_683, "NNPP": 7_796, "Others": 39_978},
+    "Anambra": {"APC": 5_111, "PDP": 9_036, "LP": 584_621, "NNPP": 1_967, "Others": 13_126},
+    "Bauchi": {"APC": 316_694, "PDP": 426_607, "LP": 27_373, "NNPP": 72_103, "Others": 10_739},
+    "Bayelsa": {"APC": 42_572, "PDP": 68_818, "LP": 49_975, "NNPP": 540, "Others": 3_420},
+    "Benue": {"APC": 310_468, "PDP": 130_081, "LP": 308_372, "NNPP": 4_740, "Others": 16_414},
+    "Borno": {"APC": 252_282, "PDP": 190_921, "LP": 7_205, "NNPP": 4_626, "Others": 10_253},
+    "Cross River": {"APC": 130_520, "PDP": 95_425, "LP": 179_917, "NNPP": 1_644, "Others": 9_462},
+    "Delta": {"APC": 90_183, "PDP": 161_600, "LP": 341_866, "NNPP": 3_122, "Others": 18_570},
+    "Ebonyi": {"APC": 42_402, "PDP": 13_503, "LP": 259_738, "NNPP": 1_661, "Others": 8_047},
+    "Edo": {"APC": 144_471, "PDP": 89_585, "LP": 331_163, "NNPP": 2_743, "Others": 13_304},
+    "Ekiti": {"APC": 201_494, "PDP": 89_554, "LP": 11_397, "NNPP": 264, "Others": 5_462},
+    "Enugu": {"APC": 4_772, "PDP": 15_749, "LP": 428_640, "NNPP": 1_808, "Others": 5_455},
+    "FCT": {"APC": 90_902, "PDP": 74_194, "LP": 281_717, "NNPP": 4_517, "Others": 8_741},
+    "Gombe": {"APC": 146_977, "PDP": 319_123, "LP": 26_160, "NNPP": 10_520, "Others": 9_263},
+    "Imo": {"APC": 66_406, "PDP": 30_234, "LP": 360_495, "NNPP": 1_552, "Others": 8_646},
+    "Jigawa": {"APC": 421_390, "PDP": 386_587, "LP": 1_889, "NNPP": 98_234, "Others": 12_431},
+    "Kaduna": {"APC": 399_293, "PDP": 554_360, "LP": 294_494, "NNPP": 92_969, "Others": 19_037},
+    "Kano": {"APC": 517_341, "PDP": 131_716, "LP": 28_513, "NNPP": 997_279, "Others": 27_156},
+    "Katsina": {"APC": 482_283, "PDP": 489_045, "LP": 6_376, "NNPP": 69_386, "Others": 11_583},
+    "Kebbi": {"APC": 248_088, "PDP": 285_175, "LP": 10_682, "NNPP": 5_038, "Others": 10_539},
+    "Kogi": {"APC": 240_751, "PDP": 145_104, "LP": 56_217, "NNPP": 4_238, "Others": 10_480},
+    "Kwara": {"APC": 263_572, "PDP": 136_909, "LP": 31_166, "NNPP": 3_141, "Others": 35_203},
+    "Lagos": {"APC": 572_606, "PDP": 75_750, "LP": 582_454, "NNPP": 8_442, "Others": 32_199},
+    "Nasarawa": {"APC": 172_922, "PDP": 147_093, "LP": 191_361, "NNPP": 12_715, "Others": 16_475},
+    "Niger": {"APC": 375_183, "PDP": 284_898, "LP": 80_452, "NNPP": 21_836, "Others": 16_299},
+    "Ogun": {"APC": 341_554, "PDP": 123_831, "LP": 85_829, "NNPP": 2_200, "Others": 26_710},
+    "Ondo": {"APC": 369_924, "PDP": 115_463, "LP": 47_350, "NNPP": 930, "Others": 20_286},
+    "Osun": {"APC": 343_945, "PDP": 354_366, "LP": 23_283, "NNPP": 713, "Others": 10_896},
+    "Oyo": {"APC": 449_884, "PDP": 182_977, "LP": 99_110, "NNPP": 4_095, "Others": 73_419},
+    "Plateau": {"APC": 307_195, "PDP": 243_808, "LP": 466_272, "NNPP": 8_869, "Others": 62_026},
+    "Rivers": {"APC": 231_591, "PDP": 88_468, "LP": 175_071, "NNPP": 1_322, "Others": 27_199},
+    "Sokoto": {"APC": 285_444, "PDP": 288_679, "LP": 6_568, "NNPP": 1_300, "Others": 4_824},
+    "Taraba": {"APC": 135_165, "PDP": 189_017, "LP": 146_315, "NNPP": 12_818, "Others": 16_043},
+    "Yobe": {"APC": 151_459, "PDP": 198_567, "LP": 2_406, "NNPP": 18_270, "Others": 7_695},
+    "Zamfara": {"APC": 298_396, "PDP": 193_978, "LP": 1_660, "NNPP": 4_044, "Others": 4_845},
 }
 
 STATE_PRESIDENTIAL_2019 = {
-    "Abia":       {"APC": 27_000,  "PDP": 358_000},
-    "Adamawa":    {"APC": 392_000, "PDP": 567_000},
-    "Akwa Ibom":  {"APC": 98_000,  "PDP": 673_000},
-    "Anambra":    {"APC": 49_000,  "PDP": 266_000},
-    "Bauchi":     {"APC": 871_000, "PDP": 473_000},
-    "Bayelsa":    {"APC": 165_000, "PDP": 197_000},
-    "Benue":      {"APC": 375_000, "PDP": 325_000},
-    "Borno":      {"APC": 859_000, "PDP": 72_000},
-    "Cross River":{"APC": 99_000,  "PDP": 191_000},
-    "Delta":      {"APC": 90_000,  "PDP": 565_000},
-    "Ebonyi":     {"APC": 110_000, "PDP": 244_000},
-    "Edo":        {"APC": 292_000, "PDP": 291_000},
-    "Ekiti":      {"APC": 197_000, "PDP": 154_000},
-    "Enugu":      {"APC": 35_000,  "PDP": 516_000},
-    "FCT":        {"APC": 275_000, "PDP": 233_000},
-    "Gombe":      {"APC": 419_000, "PDP": 235_000},
-    "Imo":        {"APC": 205_000, "PDP": 317_000},
-    "Jigawa":     {"APC": 1_048_000, "PDP": 85_000},
-    "Kaduna":     {"APC": 1_127_000, "PDP": 619_000},
-    "Kano":       {"APC": 1_464_000, "PDP": 391_000},
-    "Katsina":    {"APC": 1_167_000, "PDP": 478_000},
-    "Kebbi":      {"APC": 673_000, "PDP": 94_000},
-    "Kogi":       {"APC": 401_000, "PDP": 110_000},
-    "Kwara":      {"APC": 441_000, "PDP": 154_000},
-    "Lagos":      {"APC": 1_349_000,"PDP": 448_000},
-    "Nasarawa":   {"APC": 317_000, "PDP": 206_000},
-    "Niger":      {"APC": 808_000, "PDP": 204_000},
-    "Ogun":       {"APC": 449_000, "PDP": 227_000},
-    "Ondo":       {"APC": 312_000, "PDP": 160_000},
-    "Osun":       {"APC": 433_000, "PDP": 254_000},
-    "Oyo":        {"APC": 540_000, "PDP": 518_000},
-    "Plateau":    {"APC": 412_000, "PDP": 399_000},
-    "Rivers":     {"APC": 286_000, "PDP": 883_000},
-    "Sokoto":     {"APC": 525_000, "PDP": 488_000},
-    "Taraba":     {"APC": 387_000, "PDP": 515_000},
-    "Yobe":       {"APC": 553_000, "PDP": 55_000},
-    "Zamfara":    {"APC": 374_000, "PDP": 520_000},
+    "Abia": {"APC": 85_058, "PDP": 219_698, "Others": 18_535},
+    "Adamawa": {"APC": 378_078, "PDP": 410_266, "Others": 23_190},
+    "Akwa Ibom": {"APC": 175_429, "PDP": 395_832, "Others": 7_514},
+    "Anambra": {"APC": 33_298, "PDP": 524_738, "Others": 47_698},
+    "Bauchi": {"APC": 798_428, "PDP": 209_313, "Others": 16_566},
+    "Bayelsa": {"APC": 118_821, "PDP": 197_933, "Others": 5_013},
+    "Benue": {"APC": 347_668, "PDP": 356_817, "Others": 24_427},
+    "Borno": {"APC": 836_496, "PDP": 71_788, "Others": 11_502},
+    "Cross River": {"APC": 117_302, "PDP": 295_737, "Others": 8_862},
+    "Delta": {"APC": 221_292, "PDP": 594_068, "Others": 14_402},
+    "Ebonyi": {"APC": 90_726, "PDP": 258_573, "Others": 9_832},
+    "Edo": {"APC": 267_842, "PDP": 275_691, "Others": 17_178},
+    "Ekiti": {"APC": 219_231, "PDP": 154_032, "Others": 7_869},
+    "Enugu": {"APC": 54_423, "PDP": 355_553, "Others": 11_038},
+    "FCT": {"APC": 152_224, "PDP": 259_997, "Others": 11_730},
+    "Gombe": {"APC": 402_961, "PDP": 138_484, "Others": 12_758},
+    "Imo": {"APC": 140_463, "PDP": 334_923, "Others": 36_200},
+    "Jigawa": {"APC": 794_738, "PDP": 289_895, "Others": 21_611},
+    "Kaduna": {"APC": 993_445, "PDP": 649_612, "Others": 20_546},
+    "Kano": {"APC": 1_464_768, "PDP": 391_593, "Others": 34_773},
+    "Katsina": {"APC": 1_232_133, "PDP": 308_056, "Others": 15_284},
+    "Kebbi": {"APC": 581_552, "PDP": 154_282, "Others": 20_771},
+    "Kogi": {"APC": 285_894, "PDP": 218_207, "Others": 16_915},
+    "Kwara": {"APC": 308_984, "PDP": 138_184, "Others": 12_508},
+    "Lagos": {"APC": 580_825, "PDP": 448_015, "Others": 60_727},
+    "Nasarawa": {"APC": 289_903, "PDP": 283_847, "Others": 7_028},
+    "Niger": {"APC": 612_371, "PDP": 218_052, "Others": 21_514},
+    "Ogun": {"APC": 281_762, "PDP": 194_655, "Others": 87_839},
+    "Ondo": {"APC": 241_769, "PDP": 275_901, "Others": 38_324},
+    "Osun": {"APC": 347_634, "PDP": 337_377, "Others": 29_671},
+    "Oyo": {"APC": 365_229, "PDP": 366_690, "Others": 104_612},
+    "Plateau": {"APC": 468_555, "PDP": 548_665, "Others": 17_633},
+    "Rivers": {"APC": 150_710, "PDP": 473_971, "Others": 17_484},
+    "Sokoto": {"APC": 490_333, "PDP": 361_604, "Others": 19_954},
+    "Taraba": {"APC": 324_906, "PDP": 374_743, "Others": 13_228},
+    "Yobe": {"APC": 497_914, "PDP": 50_763, "Others": 10_688},
+    "Zamfara": {"APC": 438_682, "PDP": 125_423, "Others": 14_334},
 }
 
 STATE_PRESIDENTIAL_2015 = {
-    "Abia":       {"APC": 43_000,  "PDP": 296_000},
-    "Adamawa":    {"APC": 466_000, "PDP": 334_000},
-    "Akwa Ibom":  {"APC": 67_000,  "PDP": 585_000},
-    "Anambra":    {"APC": 28_000,  "PDP": 494_000},
-    "Bauchi":     {"APC": 790_000, "PDP": 363_000},
-    "Bayelsa":    {"APC": 62_000,  "PDP": 222_000},
-    "Benue":      {"APC": 308_000, "PDP": 208_000},
-    "Borno":      {"APC": 450_000, "PDP": 48_000},
-    "Cross River":{"APC": 61_000,  "PDP": 295_000},
-    "Delta":      {"APC": 66_000,  "PDP": 536_000},
-    "Ebonyi":     {"APC": 40_000,  "PDP": 246_000},
-    "Edo":        {"APC": 284_000, "PDP": 236_000},
-    "Ekiti":      {"APC": 203_000, "PDP": 116_000},
-    "Enugu":      {"APC": 28_000,  "PDP": 486_000},
-    "FCT":        {"APC": 198_000, "PDP": 146_000},
-    "Gombe":      {"APC": 362_000, "PDP": 178_000},
-    "Imo":        {"APC": 99_000,  "PDP": 406_000},
-    "Jigawa":     {"APC": 944_000, "PDP": 98_000},
-    "Kaduna":     {"APC": 1_127_000,"PDP": 484_000},
-    "Kano":       {"APC": 1_903_000,"PDP": 215_000},
-    "Katsina":    {"APC": 1_345_000,"PDP": 98_000},
-    "Kebbi":      {"APC": 567_000, "PDP": 104_000},
-    "Kogi":       {"APC": 264_000, "PDP": 165_000},
-    "Kwara":      {"APC": 302_000, "PDP": 133_000},
-    "Lagos":      {"APC": 792_000, "PDP": 232_000},
-    "Nasarawa":   {"APC": 236_000, "PDP": 178_000},
-    "Niger":      {"APC": 657_000, "PDP": 187_000},
-    "Ogun":       {"APC": 528_000, "PDP": 192_000},
-    "Ondo":       {"APC": 299_000, "PDP": 251_000},
-    "Osun":       {"APC": 383_000, "PDP": 249_000},
-    "Oyo":        {"APC": 528_000, "PDP": 310_000},
-    "Plateau":    {"APC": 429_000, "PDP": 427_000},
-    "Rivers":     {"APC": 69_000,  "PDP": 1_487_000},
-    "Sokoto":     {"APC": 671_000, "PDP": 152_000},
-    "Taraba":     {"APC": 374_000, "PDP": 423_000},
-    "Yobe":       {"APC": 473_000, "PDP": 48_000},
-    "Zamfara":    {"APC": 544_000, "PDP": 271_000},
+    "Abia": {"APC": 13_394, "PDP": 368_303, "Others": 9_348},
+    "Adamawa": {"APC": 374_701, "PDP": 251_664, "Others": 9_653},
+    "Akwa Ibom": {"APC": 58_411, "PDP": 953_304, "Others": 5_349},
+    "Anambra": {"APC": 17_926, "PDP": 660_762, "Others": 9_896},
+    "Bauchi": {"APC": 931_598, "PDP": 86_085, "Others": 2_655},
+    "Bayelsa": {"APC": 5_194, "PDP": 361_209, "Others": 664},
+    "Benue": {"APC": 373_961, "PDP": 303_737, "Others": 5_566},
+    "Borno": {"APC": 473_543, "PDP": 25_640, "Others": 2_737},
+    "Cross River": {"APC": 28_368, "PDP": 414_863, "Others": 7_283},
+    "Delta": {"APC": 48_910, "PDP": 1_211_405, "Others": 7_458},
+    "Ebonyi": {"APC": 19_518, "PDP": 323_653, "Others": 20_717},
+    "Edo": {"APC": 208_469, "PDP": 286_869, "Others": 5_113},
+    "Ekiti": {"APC": 120_331, "PDP": 176_466, "Others": 3_894},
+    "Enugu": {"APC": 14_157, "PDP": 553_003, "Others": 6_013},
+    "FCT": {"APC": 146_399, "PDP": 157_195, "Others": 3_211},
+    "Gombe": {"APC": 361_245, "PDP": 96_873, "Others": 2_481},
+    "Imo": {"APC": 133_253, "PDP": 559_185, "Others": 10_526},
+    "Jigawa": {"APC": 885_988, "PDP": 142_904, "Others": 8_672},
+    "Kaduna": {"APC": 1_127_760, "PDP": 484_085, "Others": 5_637},
+    "Kano": {"APC": 1_903_999, "PDP": 215_779, "Others": 9_043},
+    "Katsina": {"APC": 1_345_441, "PDP": 98_937, "Others": 5_048},
+    "Kebbi": {"APC": 567_883, "PDP": 100_972, "Others": 8_148},
+    "Kogi": {"APC": 264_851, "PDP": 149_987, "Others": 6_490},
+    "Kwara": {"APC": 302_146, "PDP": 132_602, "Others": 5_332},
+    "Lagos": {"APC": 792_460, "PDP": 632_327, "Others": 18_899},
+    "Nasarawa": {"APC": 236_838, "PDP": 273_460, "Others": 1_249},
+    "Niger": {"APC": 657_678, "PDP": 149_222, "Others": 6_771},
+    "Ogun": {"APC": 308_290, "PDP": 207_950, "Others": 16_932},
+    "Ondo": {"APC": 299_889, "PDP": 251_368, "Others": 9_799},
+    "Osun": {"APC": 383_603, "PDP": 249_929, "Others": 9_083},
+    "Oyo": {"APC": 528_620, "PDP": 303_376, "Others": 49_356},
+    "Plateau": {"APC": 429_140, "PDP": 549_615, "Others": 3_633},
+    "Rivers": {"APC": 69_238, "PDP": 1_487_075, "Others": 9_148},
+    "Sokoto": {"APC": 671_926, "PDP": 152_199, "Others": 10_134},
+    "Taraba": {"APC": 261_326, "PDP": 310_800, "Others": 7_551},
+    "Yobe": {"APC": 446_265, "PDP": 25_526, "Others": 2_005},
+    "Zamfara": {"APC": 612_202, "PDP": 144_833, "Others": 3_987},
 }
 
 # ─────────────────────────────────────────────
 # REGISTERED VOTERS & TURNOUT BY STATE (2023)
-# Source: INEC IReV Portal
+# Registered: INEC's final 2023 register, which adds up to 93,469,008.
+# Valid votes: the state results above. INEC's accredited voters per state were
+# not available, so state turnout here is valid votes / registered voters.
 # ─────────────────────────────────────────────
 STATE_VOTER_DATA_2023 = {
-    "Abia": {"registered": 1_800_000, "accredited": 490_000},
-    "Adamawa": {"registered": 2_100_000, "accredited": 870_000},
-    "Akwa Ibom": {"registered": 2_900_000, "accredited": 600_000},
-    "Anambra": {"registered": 2_500_000, "accredited": 600_000},
-    "Bauchi": {"registered": 2_900_000, "accredited": 770_000},
-    "Bayelsa": {"registered": 950_000, "accredited": 270_000},
-    "Benue": {"registered": 2_500_000, "accredited": 660_000},
-    "Borno": {"registered": 2_600_000, "accredited": 810_000},
-    "Cross River": {"registered": 1_700_000, "accredited": 360_000},
-    "Delta": {"registered": 3_200_000, "accredited": 750_000},
-    "Ebonyi": {"registered": 1_500_000, "accredited": 460_000},
-    "Edo": {"registered": 2_600_000, "accredited": 740_000},
-    "Ekiti": {"registered": 987_000, "accredited": 302_000},
-    "Enugu": {"registered": 2_100_000, "accredited": 600_000},
-    "FCT": {"registered": 1_900_000, "accredited": 440_000},
-    "Gombe": {"registered": 1_500_000, "accredited": 550_000},
-    "Imo": {"registered": 2_200_000, "accredited": 620_000},
-    "Jigawa": {"registered": 2_800_000, "accredited": 840_000},
-    "Kaduna": {"registered": 4_200_000, "accredited": 1_220_000},
-    "Kano": {"registered": 6_000_000, "accredited": 1_800_000},
-    "Katsina": {"registered": 3_800_000, "accredited": 1_190_000},
-    "Kebbi": {"registered": 2_200_000, "accredited": 700_000},
-    "Kogi": {"registered": 2_000_000, "accredited": 480_000},
-    "Kwara": {"registered": 1_700_000, "accredited": 500_000},
-    "Lagos": {"registered": 7_900_000, "accredited": 1_390_000},
-    "Nasarawa": {"registered": 1_600_000, "accredited": 540_000},
-    "Niger": {"registered": 3_100_000, "accredited": 810_000},
-    "Ogun": {"registered": 2_800_000, "accredited": 640_000},
-    "Ondo": {"registered": 2_200_000, "accredited": 700_000},
-    "Osun": {"registered": 2_100_000, "accredited": 810_000},
-    "Oyo": {"registered": 3_800_000, "accredited": 870_000},
-    "Plateau": {"registered": 2_500_000, "accredited": 760_000},
-    "Rivers": {"registered": 3_700_000, "accredited": 750_000},
-    "Sokoto": {"registered": 2_500_000, "accredited": 850_000},
-    "Taraba": {"registered": 1_800_000, "accredited": 540_000},
-    "Yobe": {"registered": 1_600_000, "accredited": 530_000},
-    "Zamfara": {"registered": 1_900_000, "accredited": 680_000},
+    "Abia": {"registered": 2_120_808, "valid_votes": 370_037},
+    "Adamawa": {"registered": 2_196_566, "valid_votes": 731_140},
+    "Akwa Ibom": {"registered": 2_357_418, "valid_votes": 555_089},
+    "Anambra": {"registered": 2_656_437, "valid_votes": 613_861},
+    "Bauchi": {"registered": 2_749_268, "valid_votes": 853_516},
+    "Bayelsa": {"registered": 1_056_862, "valid_votes": 165_325},
+    "Benue": {"registered": 2_777_727, "valid_votes": 770_075},
+    "Borno": {"registered": 2_513_281, "valid_votes": 465_287},
+    "Cross River": {"registered": 1_766_466, "valid_votes": 416_968},
+    "Delta": {"registered": 3_221_697, "valid_votes": 615_341},
+    "Ebonyi": {"registered": 1_597_646, "valid_votes": 325_351},
+    "Edo": {"registered": 2_501_081, "valid_votes": 581_266},
+    "Ekiti": {"registered": 987_647, "valid_votes": 308_171},
+    "Enugu": {"registered": 2_112_793, "valid_votes": 456_424},
+    "FCT": {"registered": 1_570_307, "valid_votes": 460_071},
+    "Gombe": {"registered": 1_575_794, "valid_votes": 512_043},
+    "Imo": {"registered": 2_419_922, "valid_votes": 467_333},
+    "Jigawa": {"registered": 2_351_298, "valid_votes": 920_531},
+    "Kaduna": {"registered": 4_335_208, "valid_votes": 1_360_153},
+    "Kano": {"registered": 5_921_370, "valid_votes": 1_702_005},
+    "Katsina": {"registered": 3_516_719, "valid_votes": 1_058_673},
+    "Kebbi": {"registered": 2_032_041, "valid_votes": 559_522},
+    "Kogi": {"registered": 1_932_654, "valid_votes": 456_790},
+    "Kwara": {"registered": 1_695_927, "valid_votes": 469_991},
+    "Lagos": {"registered": 7_060_195, "valid_votes": 1_271_451},
+    "Nasarawa": {"registered": 1_899_244, "valid_votes": 540_566},
+    "Niger": {"registered": 2_698_344, "valid_votes": 778_668},
+    "Ogun": {"registered": 2_688_305, "valid_votes": 580_124},
+    "Ondo": {"registered": 1_991_344, "valid_votes": 553_953},
+    "Osun": {"registered": 1_954_800, "valid_votes": 733_203},
+    "Oyo": {"registered": 3_276_675, "valid_votes": 809_485},
+    "Plateau": {"registered": 2_789_528, "valid_votes": 1_088_170},
+    "Rivers": {"registered": 3_537_190, "valid_votes": 523_651},
+    "Sokoto": {"registered": 2_172_056, "valid_votes": 586_815},
+    "Taraba": {"registered": 2_022_374, "valid_votes": 499_358},
+    "Yobe": {"registered": 1_485_146, "valid_votes": 378_397},
+    "Zamfara": {"registered": 1_926_870, "valid_votes": 502_923},
 }
 
 # ─────────────────────────────────────────────
@@ -322,7 +330,7 @@ TURNOUT_TREND = {
     2011: 53.68,
     2015: 43.65,
     2019: 34.75,
-    2023: 27.06,
+    2023: 26.71,
 }
 
 # ─────────────────────────────────────────────
@@ -337,7 +345,7 @@ def get_presidential_summary():
                 "Year": year,
                 "Party": party,
                 "Votes": votes,
-                "Pct": round(votes / data["total_votes"] * 100, 2),
+                "Pct": round(votes / data["valid_votes"] * 100, 2),
                 "Registered": data["registered_voters"],
                 "Total_Votes": data["total_votes"],
                 "Turnout": data["turnout_pct"],
@@ -353,7 +361,7 @@ def get_state_results(year=2023):
     rows = []
     for state, votes in data.items():
         total = sum(votes.values())
-        winner_party = max(votes, key=votes.get)
+        winner_party = max((p for p in votes if p != "Others"), key=votes.get)
         row = {"State": state, "Zone": STATES_ZONES.get(state, "Unknown"),
                "Total_Votes": total, "Winner_Party": winner_party, "Year": year}
         for p, v in votes.items():
@@ -600,7 +608,7 @@ def get_demographics_df():
     for state, demo in STATE_DEMOGRAPHICS.items():
         voter = STATE_VOTER_DATA_2023.get(state, {})
         reg = voter.get("registered", 0)
-        acc = voter.get("accredited", 0)
+        acc = voter.get("valid_votes", 0)
         turnout_pct = round(acc / reg * 100, 1) if reg > 0 else 0
 
         # Get party vote shares for this state
@@ -619,7 +627,7 @@ def get_demographics_df():
             "Unemployment": demo["unemployment_rate"],
             "Turnout_Pct": turnout_pct,
             "Registered": reg,
-            "Accredited": acc,
+            "Valid_Votes": acc,
             "APC_Pct": apc_pct,
             "PDP_Pct": pdp_pct,
             "LP_Pct": lp_pct,
@@ -653,7 +661,7 @@ def simulate_election(zone_turnout_adjustments, party_swing=None):
             state = df.loc[idx, "State"]
             voter = STATE_VOTER_DATA_2023.get(state, {})
             reg = voter.get("registered", 0)
-            old_acc = voter.get("accredited", 0)
+            old_acc = voter.get("valid_votes", 0)
             
             if reg > 0:
                 new_acc = int(reg * new_turnout_pct / 100)

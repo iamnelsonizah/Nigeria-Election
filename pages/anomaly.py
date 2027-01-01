@@ -30,7 +30,7 @@ def show():
     st.warning("""
     ⚠️ **Disclaimer:** This analysis uses statistical methods (Benford's Law, outlier detection,
     turnout analysis) to highlight *potential* anomalies. Statistical flags are not proof of fraud —
-    they are signals for further investigation. All data sourced from official INEC results.
+    they are signals for further investigation. The figures are the state results INEC declared, as published by the press.
     """)
 
     year = st.selectbox("Select Year for Analysis", [2023, 2019, 2015], index=0)
@@ -91,14 +91,14 @@ def show():
     # ── Tab 2: Turnout Outliers ───────────────────────────────────────────────
     with tab2:
         st.markdown("### 📊 Turnout Outlier Detection")
-        st.markdown("States with unusually high or low accreditation rates are flagged.")
+        st.markdown("States with unusually high or low turnout (valid votes as a share of registered voters) are flagged.")
 
         rows = []
         for state, d in STATE_VOTER_DATA_2023.items():
-            reg, acc = d["registered"], d["accredited"]
+            reg, acc = d["registered"], d["valid_votes"]
             rate = round(acc / reg * 100, 1) if reg > 0 else 0
             rows.append({"State": state, "Zone": STATES_ZONES.get(state, "?"),
-                         "Registered": reg, "Accredited": acc, "Turnout_%": rate})
+                         "Registered": reg, "Valid_Votes": acc, "Turnout_%": rate})
         df_sv = pd.DataFrame(rows)
 
         mean_t = df_sv["Turnout_%"].mean()
@@ -191,9 +191,9 @@ def show():
                 ("🚨 Ekiti State Arithmetic", "Critical", "Vote totals for multiple parties exceeded accredited voters in Ekiti — flagged by PDP petitioners."),
                 ("⚠️ Rivers State Violence", "High", "Widespread reports of ballot box snatching and violence in Rivers state suppressed voting significantly."),
                 ("⚠️ Delayed Result Upload", "High", "Results were not uploaded in real-time as promised; EU observers noted significant delays."),
-                ("⚠️ Lagos Voter Suppression", "High", "Voter intimidation reports in multiple Lagos LGAs correlated with abnormally low turnout (17.6%)."),
-                ("📌 NNPP Kano Concentration", "Medium", "NNPP's 1.5M national votes came almost entirely from Kano — geographically concentrated support."),
-                ("📌 Borno APC Dominance", "Medium", "APC received 81% of votes in Borno — historically high, partly explained by security conditions limiting opposition campaign."),
+                ("⚠️ Lagos Voter Suppression", "High", "Voter intimidation reports in multiple Lagos LGAs coincided with low turnout (18.0%)."),
+                ("📌 NNPP Kano Concentration", "Medium", "Two thirds of NNPP's 1.5M national votes came from Kano — geographically concentrated support."),
+                ("📌 Borno Turnout", "Medium", "Borno's turnout was 18.5%, among the lowest in the country, in a state where insecurity limited campaigning and voting."),
             ],
             2019: [
                 ("🚨 Kano Over-voting", "Critical", "Reports of voter collusion and card reader bypassing in several Kano LGAs."),
