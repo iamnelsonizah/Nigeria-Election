@@ -625,10 +625,10 @@ function GovernorshipView({ payload }: { payload: GovernorshipPayload }) {
   const rows = payload.records.map<ApiRecord>((row) => ({ ...row, Color: colorForParty(String(row.Party)) }));
   return (
     <section className="dashboard-grid">
-      <Panel title="Party control" kicker={`${payload.year} governorship`} span={4}>
+      <Panel title="Party control" kicker={`${payload.year} election cycle`} span={4}>
         <CountGrid rows={payload.partyCounts} />
       </Panel>
-      <Panel title="Winning votes by state" kicker="2023" span={8}>
+      <Panel title="Winning votes by state" kicker="2023 election cycle" span={8}>
         <HorizontalBars data={[...rows].sort((a, b) => Number(b.Votes) - Number(a.Votes))} labelKey="State" valueKey="Votes" maxItems={18} />
       </Panel>
       <Panel title="State executives" kicker="Complete table" span={12}>
@@ -637,7 +637,8 @@ function GovernorshipView({ payload }: { payload: GovernorshipPayload }) {
           columns={[
             { key: "State", label: "State" },
             { key: "Zone", label: "Zone" },
-            { key: "Governor", label: "Governor" },
+            { key: "Year", label: "Election" },
+            { key: "Governor", label: "Winner" },
             { key: "Party", label: "Party" },
             { key: "Votes", label: "Votes", format: "number" },
           ]}

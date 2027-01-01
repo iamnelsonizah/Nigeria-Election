@@ -275,44 +275,49 @@ NATIONAL_ASSEMBLY = {
 # GUBERNATORIAL RESULTS (2023)
 # Source: INEC results
 # ─────────────────────────────────────────────
+# The election each state held in the 2023 cycle. Eight states vote on their own
+# calendar, so "year" says which election a figure comes from: Anambra 2021,
+# Ekiti and Osun 2022, Edo and Ondo 2024, and Imo, Kogi and Bayelsa in November 2023.
+# Winners' votes as declared by INEC, checked on 1 January 2027 against press
+# reports of each declaration. "party" is the one the winner ran for.
 GOVERNORSHIP_2023 = {
-    "Abia":       {"winner": "Alex Otti",      "party": "LP",  "votes": 175_467},
-    "Adamawa":    {"winner": "Ahmadu Fintiri",  "party": "PDP", "votes": 357_749},
-    "Akwa Ibom":  {"winner": "Umo Eno",         "party": "PDP", "votes": 382_215},
-    "Anambra":    {"winner": "Charles Soludo",  "party": "APGA","votes": 406_067},
-    "Bauchi":     {"winner": "Bala Mohammed",   "party": "PDP", "votes": 450_554},
-    "Bayelsa":    {"winner": "Douye Diri",       "party": "PDP", "votes": 175_196},
-    "Benue":      {"winner": "Hyacinth Alia",   "party": "APC", "votes": 373_813},
-    "Borno":      {"winner": "Babagana Zulum",  "party": "APC", "votes": 870_494},
-    "Cross River":{"winner": "Bassey Otu",      "party": "APC", "votes": 343_343},
-    "Delta":      {"winner": "Sheriff Oborevwori","party": "PDP","votes": 533_045},
-    "Ebonyi":     {"winner": "Francis Nwifuru", "party": "APC", "votes": 259_040},
-    "Edo":        {"winner": "Monday Okpebholo","party": "APC", "votes": 291_667},
-    "Ekiti":      {"winner": "Biodun Oyebanji",  "party": "APC", "votes": 187_057},
-    "Enugu":      {"winner": "Peter Mbah",       "party": "PDP", "votes": 164_358},
-    "FCT":        {"winner": "N/A (FCT Minister)",  "party": "N/A","votes": 0},
-    "Gombe":      {"winner": "Muhammadu Yahaya", "party": "APC", "votes": 312_466},
-    "Imo":        {"winner": "Hope Uzodimma",    "party": "APC", "votes": 529_919},
-    "Jigawa":     {"winner": "Umar Namadi",      "party": "APC", "votes": 618_128},
-    "Kaduna":     {"winner": "Uba Sani",         "party": "APC", "votes": 748_113},
-    "Kano":       {"winner": "Abba Kabir Yusuf", "party": "NNPP","votes": 994_627},
-    "Katsina":    {"winner": "Dikko Radda",      "party": "APC", "votes": 753_639},
-    "Kebbi":      {"winner": "Nasir Idris",      "party": "APC", "votes": 421_368},
-    "Kogi":       {"winner": "Usman Ododo",      "party": "APC", "votes": 446_237},
-    "Kwara":      {"winner": "AbdulRahman AbdulRazaq","party": "APC","votes": 378_690},
-    "Lagos":      {"winner": "Babajide Sanwo-Olu","party": "APC","votes": 762_134},
-    "Nasarawa":   {"winner": "Abdullahi Sule",   "party": "APC", "votes": 279_188},
-    "Niger":      {"winner": "Umar Bago",        "party": "APC", "votes": 510_328},
-    "Ogun":       {"winner": "Dapo Abiodun",     "party": "APC", "votes": 392_632},
-    "Ondo":       {"winner": "Lucky Aiyedatiwa", "party": "APC", "votes": 366_781},
-    "Osun":       {"winner": "Ademola Adeleke",  "party": "PDP", "votes": 343_319},
-    "Oyo":        {"winner": "Seyi Makinde",     "party": "PDP", "votes": 564_258},
-    "Plateau":    {"winner": "Caleb Mutfwang",   "party": "PDP", "votes": 264_189},
-    "Rivers":     {"winner": "Siminalayi Fubara","party": "PDP", "votes": 666_678},
-    "Sokoto":     {"winner": "Ahmed Aliyu",      "party": "APC", "votes": 399_261},
-    "Taraba":     {"winner": "Agbu Kefas",       "party": "PDP", "votes": 262_846},
-    "Yobe":       {"winner": "Mai Mala Buni",    "party": "APC", "votes": 423_992},
-    "Zamfara":    {"winner": "Dauda Lawal",      "party": "PDP", "votes": 392_361},
+    "Abia":       {"winner": "Alex Otti",      "party": "LP",  "votes": 175_467, "year": 2023},
+    "Adamawa":    {"winner": "Ahmadu Fintiri",  "party": "PDP", "votes": 430_861, "year": 2023},
+    "Akwa Ibom":  {"winner": "Umo Eno",         "party": "PDP", "votes": 354_348, "year": 2023},
+    "Anambra":    {"winner": "Charles Soludo",  "party": "APGA","votes": 112_229, "year": 2021},
+    "Bauchi":     {"winner": "Bala Mohammed",   "party": "PDP", "votes": 525_280, "year": 2023},
+    "Bayelsa":    {"winner": "Douye Diri",       "party": "PDP", "votes": 175_196, "year": 2023},
+    "Benue":      {"winner": "Hyacinth Alia",   "party": "APC", "votes": 473_933, "year": 2023},
+    "Borno":      {"winner": "Babagana Zulum",  "party": "APC", "votes": 545_542, "year": 2023},
+    "Cross River":{"winner": "Bassey Otu",      "party": "APC", "votes": 258_619, "year": 2023},
+    "Delta":      {"winner": "Sheriff Oborevwori","party": "PDP","votes": 360_234, "year": 2023},
+    "Ebonyi":     {"winner": "Francis Nwifuru", "party": "APC", "votes": 199_131, "year": 2023},
+    "Edo":        {"winner": "Monday Okpebholo","party": "APC", "votes": 291_667, "year": 2024},
+    "Ekiti":      {"winner": "Biodun Oyebanji",  "party": "APC", "votes": 187_057, "year": 2022},
+    "Enugu":      {"winner": "Peter Mbah",       "party": "PDP", "votes": 160_895, "year": 2023},
+    "FCT":        {"winner": "N/A (FCT Minister)",  "party": "N/A","votes": 0, "year": None},
+    "Gombe":      {"winner": "Muhammadu Yahaya", "party": "APC", "votes": 342_821, "year": 2023},
+    "Imo":        {"winner": "Hope Uzodimma",    "party": "APC", "votes": 540_308, "year": 2023},
+    "Jigawa":     {"winner": "Umar Namadi",      "party": "APC", "votes": 618_449, "year": 2023},
+    "Kaduna":     {"winner": "Uba Sani",         "party": "APC", "votes": 730_002, "year": 2023},
+    "Kano":       {"winner": "Abba Kabir Yusuf", "party": "NNPP","votes": 1_019_602, "year": 2023},
+    "Katsina":    {"winner": "Dikko Radda",      "party": "APC", "votes": 859_892, "year": 2023},
+    "Kebbi":      {"winner": "Nasir Idris",      "party": "APC", "votes": 409_225, "year": 2023},
+    "Kogi":       {"winner": "Usman Ododo",      "party": "APC", "votes": 446_237, "year": 2023},
+    "Kwara":      {"winner": "AbdulRahman AbdulRazaq","party": "APC","votes": 273_424, "year": 2023},
+    "Lagos":      {"winner": "Babajide Sanwo-Olu","party": "APC","votes": 762_134, "year": 2023},
+    "Nasarawa":   {"winner": "Abdullahi Sule",   "party": "APC", "votes": 347_209, "year": 2023},
+    "Niger":      {"winner": "Umar Bago",        "party": "APC", "votes": 469_896, "year": 2023},
+    "Ogun":       {"winner": "Dapo Abiodun",     "party": "APC", "votes": 276_298, "year": 2023},
+    "Ondo":       {"winner": "Lucky Aiyedatiwa", "party": "APC", "votes": 366_781, "year": 2024},
+    "Osun":       {"winner": "Ademola Adeleke",  "party": "PDP", "votes": 403_371, "year": 2022},
+    "Oyo":        {"winner": "Seyi Makinde",     "party": "PDP", "votes": 563_756, "year": 2023},
+    "Plateau":    {"winner": "Caleb Mutfwang",   "party": "PDP", "votes": 525_299, "year": 2023},
+    "Rivers":     {"winner": "Siminalayi Fubara","party": "PDP", "votes": 302_614, "year": 2023},
+    "Sokoto":     {"winner": "Ahmed Aliyu",      "party": "APC", "votes": 453_661, "year": 2023},
+    "Taraba":     {"winner": "Agbu Kefas",       "party": "PDP", "votes": 257_926, "year": 2023},
+    "Yobe":       {"winner": "Mai Mala Buni",    "party": "APC", "votes": 317_113, "year": 2023},
+    "Zamfara":    {"winner": "Dauda Lawal",      "party": "PDP", "votes": 377_726, "year": 2023},
 }
 
 # ─────────────────────────────────────────────
@@ -409,7 +414,8 @@ def get_governorship_df():
     for state, data in GOVERNORSHIP_2023.items():
         rows.append({
             "State": state, "Zone": STATES_ZONES.get(state, "Unknown"),
-            "Governor": data["winner"], "Party": data["party"], "Votes": data["votes"]
+            "Governor": data["winner"], "Party": data["party"], "Votes": data["votes"],
+            "Year": data["year"]
         })
     return pd.DataFrame(rows)
 

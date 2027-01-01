@@ -12,11 +12,15 @@ from utils.charts import PARTY_COLORS, apply_dark
 
 def show():
     st.markdown("# 🏙️ Governorship Election Results")
-    st.markdown("2023 governorship outcomes across all 36 states.")
+    st.markdown("Who won each of the 36 states in the 2023 election cycle, and with how many votes.")
     st.markdown("---")
 
     df = get_governorship_df()
     df = df[df["Party"] != "N/A"]  # Remove FCT (no governor)
+    df["Year"] = df["Year"].astype(int)
+    st.caption("Most states voted in March 2023. Anambra (2021), Ekiti and Osun (2022), and Edo and Ondo (2024) "
+               "vote in other years; Imo, Kogi and Bayelsa voted in November 2023. The party is the one each "
+               "winner ran for. Some governors have changed party since.")
 
     # Dynamic Filters
     col_f1, col_f2 = st.columns(2)
@@ -64,7 +68,7 @@ def show():
         st.markdown(f"""
         <div style='background:linear-gradient(135deg, {bg}11, {bg}22); border:1px solid {bg}44; border-radius:12px; padding:20px; text-align:center; margin-bottom:20px;'>
             <h3 style='margin:0 0 10px 0; color:{bg};'>{selected_state} Governorship Outcome</h3>
-            <p style='font-size:1.1rem; margin:4px 0;'>Governor-Elect: <b>{row["Governor"]}</b></p>
+            <p style='font-size:1.1rem; margin:4px 0;'>Winner in {row["Year"]}: <b>{row["Governor"]}</b></p>
             <p style='font-size:1rem; margin:4px 0;'>Sponsoring Party: <b style='color:{bg};'>{row["Party"]}</b></p>
             <p style='font-size:0.95rem; margin:4px 0; color:#8899aa;'>Total Winner Votes: <b>{row["Votes"]:,.0f}</b></p>
         </div>
@@ -93,7 +97,7 @@ def show():
         height=chart_height,
         yaxis=dict(tickfont=dict(size=10)),
     )
-    apply_dark(fig, "2023 Governorship — Winning Votes per State (Filtered)", height=chart_height)
+    apply_dark(fig, "Governorship — Winning Votes per State", height=chart_height)
     st.plotly_chart(fig, width="stretch")
 
     st.markdown("---")
@@ -121,7 +125,7 @@ def show():
 
     # ── Full table ────────────────────────────────────────────────────────────
     st.markdown("### 📋 Complete Governorship Results Table")
-    df_display = df_filtered[["State", "Zone", "Governor", "Party", "Votes"]].sort_values("State")
+    df_display = df_filtered[["State", "Zone", "Year", "Governor", "Party", "Votes"]].sort_values("State")
     df_display["Votes"] = df_display["Votes"].apply(lambda x: f"{x:,}")
 
     st.dataframe(df_display, width="stretch", hide_index=True)
@@ -133,10 +137,10 @@ def show():
     st.markdown("""
     | Insight | Detail |
     |---|---|
-    | 🟢 APC dominance | APC controls ~62% of states (22/36), reflecting executive strength |
-    | 🔴 PDP South South | PDP retained Rivers, Delta, Bayelsa, Akwa Ibom, Adamawa — its South South stronghold |
-    | 🟡 LP upset | LP's Alex Otti won Abia, traditionally a PDP state — major upset |
-    | 🔵 NNPP Kano | Abba Yusuf won Kano (NNPP) with nearly 1 million votes, defeating APC |
-    | 🗺️ South East | LP dominated with Ebonyi going APC; historically PDP country |
-    | ⚖️ PDP–PDP Osun | PDP's Adeleke held Osun despite fierce APC contestation |
+    | 🟢 APC dominance | APC won 21 of the 36 states (58%); PDP won 12 |
+    | 🔴 PDP South South | PDP won Rivers, Delta, Bayelsa and Akwa Ibom; APC won Cross River and Edo |
+    | 🟡 LP upset | LP's Alex Otti won Abia, a PDP state until then. It was LP's only governorship win |
+    | 🔵 NNPP Kano | Abba Yusuf won Kano (NNPP) with just over 1 million votes, defeating APC |
+    | 🗺️ South East | Split four ways: APC won Ebonyi and Imo, PDP Enugu, LP Abia and APGA Anambra |
+    | ⚖️ Osun changed hands | PDP's Adeleke beat the sitting APC governor in 2022 by 28,344 votes |
     """)

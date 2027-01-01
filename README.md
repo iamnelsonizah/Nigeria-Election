@@ -18,7 +18,7 @@ A full-stack election analytics workspace built with a Next.js dashboard fronten
 | Regional | Geopolitical zone summaries, dominant party signals, state drilldowns |
 | Turnout | Registration, votes cast, non-voting gap, state and zone turnout |
 | National Assembly | Senate and House composition with trend lines |
-| Governorship | 2023 state executive control and winning vote totals |
+| Governorship | Winner and winning votes in each state for the 2023 cycle (2021 to 2024) |
 | Anomalies | Benford analysis, turnout outliers, margin spikes, known incident context |
 
 ## Project Structure
